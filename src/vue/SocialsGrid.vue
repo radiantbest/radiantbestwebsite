@@ -5,24 +5,35 @@ import { BRAND_PATHS, BRAND_COLORS } from '../data/brands.js';
 
 const channels = [
   { key: 'whatsapp', name: 'WhatsApp', action: 'Chat with us', handle: SITE.phoneDisplay, href: SOCIAL.whatsapp },
-  { key: 'instagram', name: 'Instagram', action: 'Follow', handle: SOCIAL_HANDLES.instagram, href: SOCIAL.instagram },
+  { key: 'instagram', name: 'Instagram', action: 'Follow', handle: SOCIAL_HANDLES.instagram || 'Radiant Best', href: SOCIAL.instagram },
   { key: 'linkedin', name: 'LinkedIn', action: 'Connect', handle: SOCIAL_HANDLES.linkedin, href: SOCIAL.linkedin },
   { key: 'youtube', name: 'YouTube', action: 'Subscribe', handle: SOCIAL_HANDLES.youtube, href: SOCIAL.youtube },
   { key: 'email', name: 'Email', action: 'Write to us', handle: SITE.email, href: SOCIAL.email },
-].filter((c) => c.href); // channels without a real profile link yet are hidden
+];
+// A channel whose link is still blank in src/config.js (SOCIAL) shows as a "Coming soon" card that
+// isn't clickable. Paste the profile link there and it becomes a live card, nothing else to change.
 </script>
 
 <template>
   <ul class="socials-grid">
     <li v-for="(c, i) in channels" :key="c.key" :style="{ '--brand': BRAND_COLORS[c.key], '--i': i }">
-      <a :href="c.href" :target="c.key === 'email' ? null : '_blank'" rel="noopener noreferrer" class="social-card" :aria-label="`${c.action} on ${c.name}`">
+      <component
+        :is="c.href ? 'a' : 'div'"
+        :href="c.href || null"
+        :target="c.href && c.key !== 'email' ? '_blank' : null"
+        :rel="c.href ? 'noopener noreferrer' : null"
+        class="social-card"
+        :class="{ 'is-soon': !c.href }"
+        :aria-label="c.href ? `${c.action} on ${c.name}` : `${c.name}: coming soon`"
+      >
         <span class="social-icon">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path :d="BRAND_PATHS[c.key]" /></svg>
         </span>
         <span class="social-name">{{ c.name }}</span>
         <span class="social-handle" :class="{ bw: c.handle === 'Radiant Best' }">{{ c.handle }}</span>
-        <span class="social-action">{{ c.action }} <span aria-hidden="true">→</span></span>
-      </a>
+        <span v-if="c.href" class="social-action">{{ c.action }} <span aria-hidden="true">→</span></span>
+        <span v-else class="social-soon">Coming soon</span>
+      </component>
     </li>
   </ul>
 </template>
@@ -61,4 +72,10 @@ const channels = [
 .social-name { position: relative; font-weight: 700; font-size: 18px; }
 .social-handle { position: relative; font-size: 13.5px; color: var(--muted); word-break: break-word; }
 .social-action { position: relative; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--mint); }
+/* Channel without a link yet: same card, brand icon kept, no hover lift, quiet "Coming soon" pill. */
+.social-card.is-soon { cursor: default; }
+.social-card.is-soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.social-card.is-soon:hover::before { opacity: 0; }
+.social-card.is-soon:hover .social-icon, .social-card.is-soon:active .social-icon { transform: none; background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+.social-soon { position: relative; margin-top: 10px; padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); border: 1px dashed rgba(255, 255, 255, 0.22); }
 </style>
