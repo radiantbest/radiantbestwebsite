@@ -73,6 +73,16 @@ ${indexable.map((r) => `  <url><loc>${SITE.url}${r}</loc><lastmod>${postDate[r] 
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 
+// robots.txt: points crawlers at the sitemap on the same domain as SITE.url (src/config.js).
+writeFileSync(join(dist, "robots.txt"), `User-agent: *
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: ${SITE.url}/sitemap.xml
+`);
+
 // ads.txt: AdSense checks this file. It is filled in from ADSENSE.client in src/config.js.
 writeFileSync(join(dist, 'ads.txt'), pub
   ? `google.com, ${pub.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
@@ -104,5 +114,5 @@ for (const [route, html] of Object.entries(pages)) {
   seenTitle.set(title, route);
   seenDesc.set(desc, route);
 }
-console.log(`\nPrerendered ${routes.length} pages + 404.html, sitemap.xml (${indexable.length} URLs), ads.txt (${pub ? 'set' : 'placeholder'}).`);
+console.log(`\nPrerendered ${routes.length} pages + 404.html, sitemap.xml (${indexable.length} URLs), robots.txt, ads.txt (${pub ? 'set' : 'placeholder'}).`);
 console.log(problems.length ? `SEO check, ${problems.length} note(s):\n  - ${problems.join('\n  - ')}` : 'SEO check: all pages pass.');
