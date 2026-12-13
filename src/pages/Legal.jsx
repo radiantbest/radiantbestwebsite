@@ -3,7 +3,7 @@ import { PageHero } from '../components/ui.jsx';
 import { SITE } from '../config.js';
 
 // Have a lawyer review this before launch. AdSense requires the advertising and cookie disclosures below.
-const UPDATED = '12 December 2026';
+const UPDATED = '13 December 2026';
 const site = SITE.url.replace('https://', '');
 const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
 const ext = (href, label) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
@@ -16,24 +16,33 @@ function Privacy() {
       <h2>What we collect</h2>
       <ul>
         <li><strong>What you send us.</strong> When you use the inquiry or discovery session form: your name, email address, mobile number, and, if you choose to add them, your company, designation, the service you are interested in, how you would like to be contacted and your message. If you call, email or WhatsApp us, we receive whatever you share there.</li>
-        <li><strong>What your browser stores for this site.</strong> We keep three small items in your browser’s own storage so the inquiry pop-up does not keep reappearing: whether it has already shown during this visit, which pages it has shown on, and the date you last sent the form. They never leave your device and you can clear them in your browser settings.</li>
-        <li><strong>Advertising cookies.</strong> Our blog may show ads served by Google AdSense, which uses cookies as described below.</li>
+        <li><strong>How you found us.</strong> When you arrive from an ad or a link, we note the source, campaign and search keyword in the web address (such as utm_source or Google’s gclid), the page you landed on, the site that referred you, your device type (mobile, tablet or desktop) and the date of your first visit. This is kept in your browser’s own storage (the first visit for up to 90 days, the current visit until you close the tab) and is only sent to us if you submit a form, together with your form details, so we know which advertising brings genuine enquiries. It never includes anything you type unless you submit.</li>
+        <li><strong>What else your browser stores for this site.</strong> Whether the inquiry pop-up has already shown, the date you last sent the form, and, for up to six hours, a copy of your submission so the thank-you page can show it back to you. These stay on your device and you can clear them in your browser settings.</li>
+        <li><strong>Advertising cookies and measurement.</strong> We use Google Ads, and may use Google Analytics and Google AdSense, which use cookies as described below.</li>
       </ul>
-      <p>We do not run our own analytics or tracking on this site, and our fonts are stored on our own server, so loading a page does not send your data to a font service.</p>
+      <p>Our fonts are stored on our own server, so loading a page does not send your data to a font service.</p>
 
       <h2>How we use it</h2>
-      <p>Only to reply to your inquiry, arrange a discovery session or coaching engagement you asked for, and keep a record of that correspondence. We do not sell personal data, and we do not add you to a mailing list without asking.</p>
+      <p>To reply to your inquiry, arrange a discovery session or coaching engagement you asked for, and keep a record of that correspondence. We also use the “how you found us” details above to see which of our ads and pages bring real enquiries, so we can spend less on advertising that doesn’t. We do not sell personal data, and we do not add you to a mailing list without asking.</p>
 
       <h2>Who else handles it</h2>
       <ul>
         <li><strong>Form storage and delivery:</strong> the details you send through our forms are stored in a secure database hosted by {ext('https://supabase.com/privacy', 'Supabase')}, which only we can access, and a copy is passed to our inbox by {ext('https://web3forms.com/privacy', 'Web3Forms')}. If neither service is available, the form opens your own email app instead.</li>
         <li><strong>Email and messaging:</strong> we use Gmail and WhatsApp to correspond, under Google’s and WhatsApp’s own privacy policies.</li>
-        <li><strong>Advertising:</strong> Google, as described in the next section.</li>
+        <li><strong>New-enquiry alerts:</strong> when you submit a form, an email notification with your details is sent to our own inbox through {ext('https://resend.com/legal/privacy-policy', 'Resend')}.</li>
+        <li><strong>Advertising and measurement:</strong> Google, as described in the next section.</li>
       </ul>
       <p>We may also disclose information if the law requires it.</p>
 
       <h2>Advertising and cookies</h2>
-      <p>We may display advertisements on this site through Google AdSense. In connection with that:</p>
+      <p><strong>Google Ads.</strong> We advertise this site with Google Ads and use Google’s conversion tracking and may use remarketing:</p>
+      <ul>
+        <li>When you arrive from one of our ads and later submit a form, call us or tap WhatsApp, Google’s tag records that this action happened, so we can see which ads work. We send Google the action and an enquiry reference number, never your name, email, phone number or message.</li>
+        <li>With remarketing, Google may show our ads to people who have visited this site, on Google Search and on other sites and apps. Google uses cookies to do this.</li>
+        <li>You can turn off personalised ads, including remarketing, in {ext('https://myadcenter.google.com', 'My Ad Center')} or {ext('https://adssettings.google.com', 'Google Ads Settings')}.</li>
+        <li>For visitors in the European Economic Area, the UK and Switzerland, Google’s advertising and measurement cookies stay off by default (Google Consent Mode) unless you give consent. See {ext('https://business.safety.google/privacy/', 'Google’s business data responsibility')} for how Google handles this data.</li>
+      </ul>
+      <p><strong>Google AdSense.</strong> We may display advertisements on this site through Google AdSense. In connection with that:</p>
       <ul>
         <li>Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website and other websites.</li>
         <li>Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this and other sites on the internet.</li>

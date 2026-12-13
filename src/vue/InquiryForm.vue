@@ -14,6 +14,7 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
   onSubmitted: { type: Function, default: null },
   onNavigate: { type: Function, default: null },
+  presetService: { type: String, default: '' }, // e.g. from the ad landing page ?service=
 });
 
 const isDiscovery = computed(() => props.variant === 'discovery');
@@ -78,6 +79,7 @@ function validate() {
 let shownAt = 0;
 onMounted(() => {
   shownAt = Date.now();
+  if (props.presetService) form.service = props.presetService;
   // Someone who just sent an inquiry and now books a discovery session shouldn't type it all again.
   if (isDiscovery.value) {
     const prev = readLead('inquiry');

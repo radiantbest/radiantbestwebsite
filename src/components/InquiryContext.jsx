@@ -70,7 +70,7 @@ const KEN_BURNS = {
 };
 
 // No automatic pop-ups on pages that already show a form, or on legal pages.
-const NO_AUTO = ['/inquiry', '/free-discovery-session', '/thank-you/inquiry', '/thank-you/discovery-session', '/privacy-policy', '/terms'];
+const NO_AUTO = ['/inquiry', '/free-discovery-session', '/lp/leadership-coaching', '/thank-you/inquiry', '/thank-you/discovery-session', '/privacy-policy', '/terms'];
 
 export function InquiryProvider({ children }) {
   const [isOpen, setOpen] = useState(false);

@@ -83,6 +83,8 @@ export const ADS = {
   // Enhanced conversions: sends the lead's email and phone, hashed by the Google tag, to improve
   // conversion matching. Turn on only after enabling it in Google Ads and agreeing to its terms
   // (the privacy policy already covers Google advertising cookies).
+  // If you switch this on, Google receives a hashed copy of the lead's email and phone: update the
+  // "Google Ads" bullet in the privacy policy (src/pages/Legal.jsx), which says we never send them.
   enhancedConversions: false,
   ga4Id: '', // optional Google Analytics 4 id, e.g. 'G-XXXXXXXXXX'
 };

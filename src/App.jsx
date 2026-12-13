@@ -19,6 +19,7 @@ const Discovery = lazy(() => import('./pages/Discovery.jsx'));
 const Legal = lazy(() => import('./pages/Legal.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 const ThankYou = lazy(() => import('./pages/ThankYou.jsx'));
+const LandingPage = lazy(() => import('./pages/LandingPage.jsx'));
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="/socials" element={<Socials />} />
             <Route path="/inquiry" element={<Inquiry />} />
             <Route path="/free-discovery-session" element={<Discovery />} />
+            <Route path="/lp/leadership-coaching" element={<LandingPage />} />
             <Route path="/thank-you/inquiry" element={<ThankYou kind="inquiry" />} />
             <Route path="/thank-you/discovery-session" element={<ThankYou kind="discovery" />} />
             <Route path="/privacy-policy" element={<Legal kind="privacy" />} />

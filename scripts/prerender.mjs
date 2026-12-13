@@ -15,11 +15,11 @@ const { render, POSTS } = await import(pathToFileURL(join(ssrDir, 'entry-server.
 const STATIC_ROUTES = [
   '/', '/about', '/services', '/what-sets-us-apart', '/ai-smart-coaching', '/testimonials',
   '/blog', '/socials', '/inquiry', '/free-discovery-session', '/privacy-policy', '/terms',
-  '/thank-you/inquiry', '/thank-you/discovery-session', // noindex: left out of the sitemap automatically
+  '/lp/leadership-coaching', '/thank-you/inquiry', '/thank-you/discovery-session', // noindex: left out of the sitemap automatically
 ];
 // Pages where a paid visitor fills in a form or has just converted: no AdSense here, so ad clicks
 // don't lead people away from the form you paid to bring them to.
-const NO_ADSENSE = ['/inquiry', '/free-discovery-session', '/thank-you/inquiry', '/thank-you/discovery-session'];
+const NO_ADSENSE = ['/inquiry', '/free-discovery-session', '/lp/leadership-coaching', '/thank-you/inquiry', '/thank-you/discovery-session'];
 const routes = [...STATIC_ROUTES, ...POSTS.map((p) => `/blog/${p.slug}`)];
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
