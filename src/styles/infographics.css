@@ -1,0 +1,402 @@
+/* ==========================================================================
+   Blog infographics (src/components/BlogInfographics.jsx)
+   Every class is prefixed `ig-` (plus `.infographic`). Layouts respond to the
+   width of the figure itself via container queries, so they work in the
+   article column, a sidebar or full width, from 320px phones upwards.
+   ========================================================================== */
+
+.infographic {
+  --tone: var(--mint);
+  --tone-rgb: 136, 212, 205;
+  container: ig / inline-size;
+  display: grid;
+  gap: 20px;
+  margin: 2.2em 0;
+  padding: clamp(18px, 4vw, 34px);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(120% 70% at 0% 0%, var(--ig-glow-a, rgba(136, 212, 205, 0.08)), transparent 55%),
+    radial-gradient(90% 60% at 100% 100%, var(--ig-glow-b, rgba(173, 63, 120, 0.1)), transparent 60%),
+    var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  overflow: hidden;
+}
+.infographic > * { min-width: 0; }
+
+/* Reset prose styles that may wrap the figure (e.g. .prose ul, .prose p) */
+.infographic.infographic :where(p, ul, ol, li, h3, table, figcaption) { margin: 0; }
+.infographic.infographic :where(ul, ol) { padding: 0; list-style: none; display: block; gap: 0; }
+.infographic.infographic :where(li)::marker { content: none; }
+.infographic svg { display: block; flex: none; }
+
+/* Per-infographic ambient glow (echoes each cover illustration) */
+.infographic.ig-pause { --ig-glow-a: rgba(238, 199, 119, 0.07); --ig-glow-b: rgba(173, 63, 120, 0.1); }
+.infographic.ig-gap { --ig-glow-a: rgba(136, 212, 205, 0.08); --ig-glow-b: rgba(173, 63, 120, 0.13); }
+.infographic.ig-plan { --ig-glow-a: rgba(47, 165, 151, 0.1); --ig-glow-b: rgba(238, 199, 119, 0.07); }
+.infographic.ig-visibility { --ig-glow-a: rgba(173, 63, 120, 0.12); --ig-glow-b: rgba(47, 165, 151, 0.1); }
+.infographic.ig-compare { --ig-glow-a: rgba(238, 199, 119, 0.07); --ig-glow-b: rgba(47, 165, 151, 0.1); }
+.infographic.ig-roi { --ig-glow-a: rgba(47, 165, 151, 0.1); --ig-glow-b: rgba(238, 199, 119, 0.08); }
+
+/* Tones ------------------------------------------------------------------ */
+.infographic .ig-tone-mint { --tone: var(--mint); --tone-rgb: 136, 212, 205; }
+.infographic .ig-tone-gold { --tone: var(--gold); --tone-rgb: 238, 199, 119; }
+.infographic .ig-tone-pink { --tone: var(--magenta-2); --tone-rgb: 214, 88, 154; }
+
+.infographic .ig-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Shared pieces --------------------------------------------------------- */
+.infographic .ig-head { display: grid; gap: 6px; }
+.infographic .ig-kicker {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mint);
+}
+.infographic .ig-title {
+  font-family: var(--font-serif); font-weight: 500; font-size: clamp(22px, 3.2vw, 29px);
+  line-height: 1.15; letter-spacing: -0.015em; color: var(--text);
+}
+
+.infographic .ig-icon {
+  display: inline-grid; place-items: center; flex: none;
+  width: 40px; height: 40px; border-radius: 12px;
+  color: var(--tone);
+  background: rgba(var(--tone-rgb), 0.13);
+  border: 1px solid rgba(var(--tone-rgb), 0.3);
+}
+.infographic .ig-icon svg { width: 20px; height: 20px; }
+
+.infographic .ig-item-title {
+  display: block; margin-bottom: 4px;
+  font-size: 15.5px; font-weight: 650; line-height: 1.3; color: var(--text);
+}
+.infographic .ig-item-text { display: block; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+
+.infographic .ig-panel {
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(var(--tone-rgb), 0.22);
+  background: linear-gradient(180deg, rgba(var(--tone-rgb), 0.06), rgba(12, 18, 32, 0.35));
+}
+.infographic .ig-panel-title {
+  margin-bottom: 12px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.infographic .ig-with-icon { display: flex; align-items: center; gap: 8px; color: var(--tone); }
+.infographic .ig-with-icon svg { width: 17px; height: 17px; }
+
+.infographic .ig-step-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.infographic .ig-step-num {
+  font-family: var(--font-serif); font-size: 26px; font-weight: 500; line-height: 1;
+  color: rgba(var(--tone-rgb), 0.6);
+}
+
+.infographic .ig-outcome {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px; border-radius: 14px;
+  border: 1px solid rgba(var(--tone-rgb), 0.25);
+  background: rgba(var(--tone-rgb), 0.07);
+  font-size: 14.5px; line-height: 1.5; color: var(--text-2);
+}
+.infographic .ig-outcome > svg { width: 20px; height: 20px; margin-top: 1px; color: var(--tone); }
+.infographic .ig-outcome strong { color: var(--text); font-weight: 650; }
+
+.infographic .ig-caption {
+  padding-top: 14px; border-top: 1px solid var(--line);
+  font-size: 13.5px; line-height: 1.5; color: var(--muted);
+}
+
+.infographic .ig-split { display: grid; gap: 14px; }
+.infographic .ig-stack { display: grid; gap: 14px; align-content: start; }
+
+.infographic .ig-checklist { display: grid; gap: 9px; }
+.infographic .ig-checklist li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
+.infographic .ig-checklist svg { width: 16px; height: 16px; margin-top: 3px; color: var(--tone); }
+
+.infographic .ig-list { display: grid; gap: 14px; }
+.infographic .ig-list-item { display: flex; align-items: flex-start; gap: 12px; }
+.infographic .ig-list .ig-icon { width: 34px; height: 34px; border-radius: 10px; }
+.infographic .ig-list .ig-icon svg { width: 17px; height: 17px; }
+.infographic .ig-num-inline {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px;
+  border-radius: 50%; background: var(--tone); color: var(--mint-ink);
+  font-size: 12px; font-weight: 700; vertical-align: 1px;
+}
+
+/* Card used by steps, moves and levels */
+.infographic .ig-step,
+.infographic .ig-move,
+.infographic .ig-level-card {
+  padding: 16px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(var(--tone-rgb), 0.22);
+  background: linear-gradient(180deg, rgba(var(--tone-rgb), 0.09), rgba(12, 18, 32, 0.35) 70%);
+}
+
+/* 1. The 5-second pause -------------------------------------------------- */
+.infographic .ig-flow { display: flex; align-items: center; gap: 10px; }
+.infographic .ig-flow-node,
+.infographic .ig-gap-end {
+  flex: none; padding: 8px 16px; border-radius: var(--radius-pill);
+  border: 1px solid rgba(var(--tone-rgb), 0.45);
+  background: rgba(var(--tone-rgb), 0.1);
+  font-size: 14px; font-weight: 650; line-height: 1.3; color: var(--text); text-align: center;
+}
+.infographic .ig-flow-gap { flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+.infographic .ig-flow-line {
+  flex: 1 1 16px; height: 2px; min-width: 16px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 6px, transparent 6px 12px);
+}
+.infographic .ig-flow-label { flex: none; font-size: 13.5px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+
+.infographic .ig-steps { display: grid; gap: 12px; }
+.infographic .ig-habits { display: grid; gap: 14px; }
+.infographic .ig-habit { display: flex; align-items: flex-start; gap: 12px; }
+
+@container ig (max-width: 439px) {
+  .infographic .ig-flow,
+  .infographic .ig-flow-gap { flex-direction: column; }
+  .infographic .ig-flow-node { align-self: stretch; }
+  .infographic .ig-flow-line {
+    flex: none; width: 2px; height: 16px; min-width: 0;
+    background: repeating-linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 10px);
+  }
+}
+@container ig (min-width: 440px) { .infographic .ig-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container ig (min-width: 560px) { .infographic .ig-habits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container ig (min-width: 820px) { .infographic .ig-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .infographic .ig-flow-line { background-size: 24px 2px; animation: ig-drift 2.4s linear infinite; }
+  @keyframes ig-drift { to { background-position: 24px 0; } }
+  @container ig (max-width: 439px) {
+    .infographic .ig-flow-line { background-size: 2px 20px; animation-name: ig-drift-down; }
+  }
+  @keyframes ig-drift-down { to { background-position: 0 20px; } }
+}
+
+/* 2. The self-awareness gap ---------------------------------------------- */
+.infographic .ig-gap-meter { display: flex; align-items: center; gap: 10px; }
+.infographic .ig-gap-span {
+  position: relative; flex: 1 1 80px; min-height: 30px;
+  display: flex; align-items: center; justify-content: center;
+}
+.infographic .ig-gap-span::before {
+  content: ''; position: absolute; left: 4px; right: 4px; top: calc(50% - 7px); height: 14px;
+  border-left: 2px solid var(--gold); border-right: 2px solid var(--gold);
+  background: linear-gradient(var(--gold), var(--gold)) center / 100% 2px no-repeat;
+}
+.infographic .ig-gap-label {
+  position: relative; padding: 2px 10px; border-radius: var(--radius-pill);
+  background: var(--surface); color: var(--gold);
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap;
+}
+@container ig (max-width: 479px) {
+  .infographic .ig-gap-meter { flex-direction: column; align-items: stretch; }
+  .infographic .ig-gap-span { flex: none; min-height: 58px; }
+  .infographic .ig-gap-span::before {
+    left: calc(50% - 7px); right: auto; top: 4px; bottom: 4px; width: 14px; height: auto;
+    border: 0; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    background-size: 2px 100%;
+  }
+}
+@container ig (min-width: 620px) {
+  .infographic .ig-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 3. 30/60/90-day plan ---------------------------------------------------- */
+.infographic .ig-timeline { display: grid; gap: 14px; }
+.infographic .ig-phase {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(var(--tone-rgb), 0.25);
+  background: linear-gradient(180deg, rgba(var(--tone-rgb), 0.08), rgba(12, 18, 32, 0.35) 60%);
+}
+.infographic .ig-phase-head { display: flex; align-items: center; gap: 12px; }
+.infographic .ig-phase-days {
+  display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tone);
+}
+.infographic .ig-phase-title { display: block; font-family: var(--font-serif); font-size: 18.5px; font-weight: 500; line-height: 1.2; color: var(--text); }
+.infographic .ig-phase-bar {
+  display: block; height: 6px; border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--tone) var(--fill, 100%), rgba(239, 242, 253, 0.08) var(--fill, 100%));
+}
+.infographic .ig-phase-note {
+  margin-top: auto; padding: 10px 12px; border-radius: 10px;
+  background: rgba(var(--tone-rgb), 0.12); color: var(--text);
+  font-size: 13.5px; font-weight: 600;
+}
+.infographic .ig-traps .ig-panel-title { color: var(--tone); }
+.infographic .ig-trap-list { display: grid; gap: 10px; }
+.infographic .ig-trap-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
+.infographic .ig-trap-list svg { width: 18px; height: 18px; margin-top: 2px; color: var(--tone); }
+
+@container ig (min-width: 700px) {
+  .infographic .ig-timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .infographic .ig-trap-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+
+/* 4. Visibility without burnout ------------------------------------------ */
+.infographic .ig-moves { display: grid; gap: 12px; }
+.infographic .ig-matrix-wrap { min-width: 0; }
+.infographic .ig-matrix {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 8px;
+}
+.infographic .ig-axis {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+}
+.infographic .ig-axis svg { width: 14px; height: 14px; color: var(--mint); }
+.infographic .ig-axis-y { grid-column: 1; grid-row: 1; writing-mode: vertical-rl; transform: rotate(180deg); }
+.infographic .ig-axis-y svg { transform: rotate(90deg); }
+.infographic .ig-axis-x { grid-column: 2; grid-row: 2; }
+.infographic .ig-quadrants { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.infographic .ig-quad {
+  padding: 12px; border-radius: 14px;
+  border: 1px solid var(--line); background: rgba(12, 18, 32, 0.4);
+}
+.infographic .ig-quad .ig-item-title { font-size: 14.5px; }
+.infographic .ig-quad .ig-item-text { font-size: 13.5px; }
+.infographic .ig-quad-meta {
+  display: block; margin-bottom: 6px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.infographic .ig-quad-goal {
+  border-color: rgba(136, 212, 205, 0.55);
+  background: linear-gradient(135deg, rgba(136, 212, 205, 0.2), rgba(238, 199, 119, 0.08));
+  box-shadow: 0 0 0 3px rgba(136, 212, 205, 0.08);
+}
+.infographic .ig-quad-goal .ig-quad-meta { color: var(--mint); }
+.infographic .ig-quad-burnout { border-color: rgba(214, 88, 154, 0.35); background: rgba(214, 88, 154, 0.08); }
+.infographic .ig-quad-hidden { background: rgba(239, 242, 253, 0.03); }
+.infographic .ig-quad-quiet { border-color: rgba(238, 199, 119, 0.25); }
+
+@container ig (max-width: 379px) {
+  .infographic .ig-matrix { grid-template-columns: minmax(0, 1fr); }
+  .infographic .ig-axis { display: none; }
+  .infographic .ig-quadrants { grid-column: 1; grid-template-columns: minmax(0, 1fr); }
+}
+@container ig (min-width: 440px) {
+  .infographic .ig-moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .infographic .ig-move:last-child { grid-column: 1 / -1; }
+}
+@container ig (min-width: 640px) {
+  .infographic .ig-moves { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .infographic .ig-move { grid-column: span 2; }
+  .infographic .ig-move:nth-child(n + 4) { grid-column: span 3; }
+  .infographic .ig-split-wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+}
+
+/* 5. Coaching vs mentoring vs training ----------------------------------- */
+.infographic .ig-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  font-size: 14.5px; line-height: 1.5; color: var(--text-2);
+}
+.infographic .ig-table thead th {
+  padding: 0 12px 10px; text-align: left; vertical-align: bottom;
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+.infographic .ig-table tbody th,
+.infographic .ig-table tbody td {
+  padding: 16px 12px; text-align: left; vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.infographic .ig-table tbody th { width: 17%; font-weight: 650; color: var(--text); }
+.infographic .ig-table thead th:first-child,
+.infographic .ig-table tbody th { padding-left: 0; }
+.infographic .ig-table tbody tr:last-child th,
+.infographic .ig-table tbody tr:last-child td { background: linear-gradient(180deg, rgba(136, 212, 205, 0.06), transparent); }
+.infographic .ig-approach { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; font-size: 16px; }
+.infographic .ig-pill {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  background: rgba(var(--tone-rgb), 0.14); border: 1px solid rgba(var(--tone-rgb), 0.3);
+  color: var(--tone); font-size: 13.5px; font-weight: 650; line-height: 1.4;
+}
+
+@container ig (max-width: 599px) {
+  .infographic .ig-table,
+  .infographic .ig-table tbody,
+  .infographic .ig-table tr,
+  .infographic .ig-table th,
+  .infographic .ig-table td { display: block; width: auto; }
+  .infographic .ig-table thead {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0);
+  }
+  .infographic .ig-table tbody { display: grid; gap: 12px; }
+  .infographic .ig-table tbody tr {
+    padding: 16px; border-radius: var(--radius);
+    border: 1px solid rgba(var(--tone-rgb), 0.3);
+    background: linear-gradient(180deg, rgba(var(--tone-rgb), 0.08), rgba(12, 18, 32, 0.35) 70%);
+  }
+  .infographic .ig-table tbody tr:last-child th,
+  .infographic .ig-table tbody tr:last-child td { background: none; }
+  .infographic .ig-table tbody th { padding: 0 0 12px; border: 0; width: auto; }
+  .infographic .ig-approach { flex-direction: row; align-items: center; gap: 12px; font-family: var(--font-serif); font-size: 19px; font-weight: 500; }
+  .infographic .ig-table tbody td { padding: 10px 0 0; margin-top: 10px; }
+  .infographic .ig-table tbody td::before {
+    content: attr(data-label); display: block; margin-bottom: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+}
+
+/* 6. Coaching ROI -------------------------------------------------------- */
+.infographic .ig-agree {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px; border-radius: var(--radius);
+  border: 1px dashed rgba(238, 199, 119, 0.4);
+  background: rgba(238, 199, 119, 0.05);
+}
+.infographic .ig-agree .ig-item-title { font-size: 16px; }
+.infographic .ig-goal-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.infographic .ig-goal-examples li {
+  display: inline-flex; align-items: flex-start; gap: 6px; max-width: 100%;
+  padding: 6px 10px; border-radius: 10px;
+  font-size: 13.5px; line-height: 1.4; color: var(--text);
+}
+.infographic .ig-goal-examples svg { width: 15px; height: 15px; margin-top: 2px; }
+.infographic .ig-goal-yes { background: rgba(136, 212, 205, 0.1); border: 1px solid rgba(136, 212, 205, 0.3); }
+.infographic .ig-goal-yes svg { color: var(--mint); }
+.infographic .ig-goal-no { background: rgba(214, 88, 154, 0.08); border: 1px solid rgba(214, 88, 154, 0.3); color: var(--text-2); }
+.infographic .ig-goal-no svg { color: var(--magenta-2); }
+
+.infographic .ig-levels { display: grid; gap: 12px; }
+.infographic .ig-level { display: flex; flex-direction: column; }
+.infographic .ig-level-card { flex: 1 1 auto; }
+.infographic .ig-level::after {
+  content: ''; display: block; height: 5px; margin-top: 8px;
+  width: calc((var(--i, 0) + 1) * 25%); border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, rgba(var(--tone-rgb), 0.35), var(--tone));
+}
+.infographic .ig-level-how { margin-top: 10px; font-size: 13px; font-weight: 650; line-height: 1.4; color: var(--tone); }
+
+.infographic .ig-questions {
+  padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0;
+  background: rgba(238, 199, 119, 0.06);
+  font-size: 14.5px; line-height: 1.5; color: var(--text-2);
+}
+.infographic .ig-questions strong { color: var(--text); font-weight: 650; }
+
+@container ig (min-width: 520px) {
+  .infographic .ig-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container ig (min-width: 620px) {
+  .infographic .ig-split-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Wide: the four levels become a rising staircase */
+@container ig (min-width: 700px) {
+  .infographic .ig-levels { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 10px; }
+  .infographic .ig-level-card { border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+  .infographic .ig-level::after {
+    width: auto; margin-top: 0;
+    height: calc(14px + var(--i, 0) * 30px);
+    border-radius: 0 0 12px 12px;
+    border: 1px solid rgba(var(--tone-rgb), 0.22); border-top: 0;
+    background: linear-gradient(180deg, rgba(var(--tone-rgb), 0.38), rgba(var(--tone-rgb), 0.06));
+  }
+}

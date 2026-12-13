@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">The self-awareness gap</title>
+  <desc id="desc">An abstract figure faces a mirror. Inside the mirror, the self-image and the image others see sit apart, with a gold marker measuring the gap, surrounded by points of feedback.</desc>
+  <defs>
+    <radialGradient id="glowMint" cx="0.25" cy="0.3" r="0.5">
+      <stop offset="0" stop-color="#88d4cd" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#88d4cd" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.78" cy="0.55" r="0.45">
+      <stop offset="0" stop-color="#ad3f78" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ad3f78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="0.6" cy="0.1" r="0.4">
+      <stop offset="0" stop-color="#eec777" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#eec777" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#05080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080f" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="figure" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#88d4cd"/>
+      <stop offset="1" stop-color="#2fa597"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232b4a"/>
+      <stop offset="1" stop-color="#10182b"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eec777"/>
+      <stop offset="1" stop-color="#ad3f78"/>
+    </linearGradient>
+    <clipPath id="mirror">
+      <path d="M856 740 V336 A144 144 0 0 1 1144 336 V740 Z"/>
+    </clipPath>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#eff2fd" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0c1220"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="900" fill="url(#glowMint)"/>
+  <rect width="1600" height="900" fill="url(#glowPink)"/>
+  <rect width="1600" height="900" fill="url(#glowGold)"/>
+
+  <!-- floor -->
+  <path d="M300 742 H1300" stroke="#eff2fd" stroke-opacity="0.12" stroke-width="2"/>
+  <ellipse cx="560" cy="744" rx="180" ry="16" fill="#88d4cd" fill-opacity="0.08"/>
+
+  <!-- feedback points around the mirror (360 perspectives) -->
+  <g stroke="#eff2fd" stroke-opacity="0.1" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round">
+    <path d="M1250 250 L1110 380"/>
+    <path d="M1290 420 L1144 450"/>
+    <path d="M1250 600 L1120 540"/>
+    <path d="M1000 160 L1000 250"/>
+  </g>
+  <circle cx="1250" cy="250" r="13" fill="#d0569a"/>
+  <circle cx="1290" cy="420" r="10" fill="#eec777"/>
+  <circle cx="1250" cy="600" r="12" fill="#88d4cd"/>
+  <circle cx="1000" cy="160" r="9" fill="#d0569a" fill-opacity="0.8"/>
+  <circle cx="1318" cy="320" r="5" fill="#88d4cd" fill-opacity="0.6"/>
+  <circle cx="1310" cy="530" r="5" fill="#d0569a" fill-opacity="0.6"/>
+
+  <!-- mirror -->
+  <path d="M856 740 V336 A144 144 0 0 1 1144 336 V740 Z" fill="url(#glass)"/>
+  <g clip-path="url(#mirror)">
+    <path d="M840 520 L1040 180 L1080 180 L880 520 Z" fill="#eff2fd" fill-opacity="0.04"/>
+    <path d="M900 600 L1140 200 L1160 200 L920 600 Z" fill="#eff2fd" fill-opacity="0.03"/>
+    <!-- self-image (mint ghost) -->
+    <circle cx="960" cy="430" r="58" fill="#88d4cd" fill-opacity="0.12" stroke="#88d4cd" stroke-opacity="0.7" stroke-width="4"/>
+    <path d="M858 760 C858 640 900 528 960 528 C1020 528 1062 640 1062 760" fill="#88d4cd" fill-opacity="0.08" stroke="#88d4cd" stroke-opacity="0.7" stroke-width="4"/>
+    <!-- how others experience you (pink, offset) -->
+    <circle cx="1052" cy="452" r="58" fill="none" stroke="#d0569a" stroke-width="4" stroke-dasharray="12 10"/>
+    <path d="M950 780 C950 660 992 550 1052 550 C1112 550 1154 660 1154 780" fill="none" stroke="#d0569a" stroke-width="4" stroke-dasharray="12 10"/>
+  </g>
+  <path d="M856 740 V336 A144 144 0 0 1 1144 336 V740 Z" fill="none" stroke="url(#frame)" stroke-width="7"/>
+  <rect x="826" y="738" width="348" height="16" rx="8" fill="#232b4a"/>
+
+  <!-- the gap: gold dimension marker -->
+  <g stroke="#eec777" stroke-width="4" stroke-linecap="round">
+    <path d="M960 338 V312 M1052 338 V312"/>
+    <path d="M968 325 H1044"/>
+  </g>
+  <path d="M960 325 l14 -9 v18 Z M1052 325 l-14 -9 v18 Z" fill="#eec777"/>
+
+  <!-- sightline -->
+  <path d="M650 420 H840" stroke="#88d4cd" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/>
+
+  <!-- the leader (abstract figure) -->
+  <circle cx="560" cy="414" r="80" fill="url(#figure)"/>
+  <path d="M402 742 C402 610 470 516 560 516 C650 516 718 610 718 742 Z" fill="url(#figure)"/>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

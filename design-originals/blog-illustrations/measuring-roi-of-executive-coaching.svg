@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Measuring the return on coaching</title>
+  <desc id="desc">Four rising steps, numbered one to four, with a gold arrow climbing above them towards a stack of coins.</desc>
+  <defs>
+    <radialGradient id="glowMint" cx="0.3" cy="0.75" r="0.5">
+      <stop offset="0" stop-color="#2fa597" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2fa597" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowGold" cx="0.78" cy="0.25" r="0.45">
+      <stop offset="0" stop-color="#eec777" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#eec777" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.95" cy="0.95" r="0.45">
+      <stop offset="0" stop-color="#ad3f78" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#ad3f78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#05080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080f" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="step1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a3a3c"/>
+      <stop offset="1" stop-color="#152f32" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="step2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#245a58"/>
+      <stop offset="1" stop-color="#152f32" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="step3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fa597"/>
+      <stop offset="1" stop-color="#152f32" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="step4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#88d4cd"/>
+      <stop offset="1" stop-color="#2fa597" stop-opacity="0.35"/>
+    </linearGradient>
+    <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#eec777"/>
+    </marker>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0 H0 V80" fill="none" stroke="#eff2fd" stroke-opacity="0.045" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0c1220"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#glowMint)"/>
+  <rect width="1600" height="900" fill="url(#glowGold)"/>
+  <rect width="1600" height="900" fill="url(#glowPink)"/>
+
+  <!-- baseline -->
+  <path d="M370 720 H1290" stroke="#eff2fd" stroke-opacity="0.2" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- four levels -->
+  <rect x="430" y="612" width="130" height="108" rx="14" fill="url(#step1)" stroke="#88d4cd" stroke-opacity="0.25" stroke-width="2"/>
+  <rect x="600" y="520" width="130" height="200" rx="14" fill="url(#step2)" stroke="#88d4cd" stroke-opacity="0.3" stroke-width="2"/>
+  <rect x="770" y="414" width="130" height="306" rx="14" fill="url(#step3)" stroke="#88d4cd" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="940" y="296" width="130" height="424" rx="14" fill="url(#step4)"/>
+
+  <g font-family="Figtree, system-ui, sans-serif" font-size="30" font-weight="700" text-anchor="middle">
+    <circle cx="495" cy="568" r="24" fill="#0c1220" stroke="#88d4cd" stroke-opacity="0.6" stroke-width="3"/>
+    <text x="495" y="579" fill="#88d4cd">1</text>
+    <circle cx="665" cy="476" r="24" fill="#0c1220" stroke="#88d4cd" stroke-opacity="0.75" stroke-width="3"/>
+    <text x="665" y="487" fill="#88d4cd">2</text>
+    <circle cx="835" cy="370" r="24" fill="#0c1220" stroke="#88d4cd" stroke-width="3"/>
+    <text x="835" y="381" fill="#88d4cd">3</text>
+    <circle cx="1005" cy="252" r="24" fill="#eec777"/>
+    <text x="1005" y="263" fill="#0c1220">4</text>
+  </g>
+
+  <!-- rising arrow -->
+  <path d="M400 650 C520 610 580 560 650 520 S800 430 870 380 S1020 260 1200 210" fill="none" stroke="#eec777" stroke-opacity="0.18" stroke-width="22" stroke-linecap="round"/>
+  <path d="M400 650 C520 610 580 560 650 520 S800 430 870 380 S1020 260 1200 210" fill="none" stroke="#eec777" stroke-width="6" stroke-linecap="round" marker-end="url(#head)"/>
+
+  <!-- coin stack -->
+  <g>
+    <rect x="1120" y="680" width="128" height="22" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="702" rx="64" ry="16" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="680" rx="64" ry="16" fill="#eec777"/>
+    <rect x="1120" y="652" width="128" height="22" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="674" rx="64" ry="16" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="652" rx="64" ry="16" fill="#eec777"/>
+    <rect x="1120" y="624" width="128" height="22" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="646" rx="64" ry="16" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="624" rx="64" ry="16" fill="#eec777"/>
+    <rect x="1120" y="596" width="128" height="22" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="618" rx="64" ry="16" fill="#c99a3e"/>
+    <ellipse cx="1184" cy="596" rx="64" ry="16" fill="#eec777"/>
+    <ellipse cx="1184" cy="596" rx="40" ry="9" fill="none" stroke="#c99a3e" stroke-width="3"/>
+  </g>
+  <g>
+    <circle cx="1268" cy="520" r="34" fill="#eec777"/>
+    <circle cx="1268" cy="520" r="24" fill="none" stroke="#c99a3e" stroke-width="4"/>
+    <path d="M1268 508 V532 M1258 518 L1268 508 L1278 518" fill="none" stroke="#c99a3e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#88d4cd">
+    <circle cx="560" cy="300" r="4"/>
+    <circle cx="1160" cy="420" r="3.5" fill="#d0569a"/>
+    <circle cx="720" cy="250" r="3" fill-opacity="0.6"/>
+  </g>
+  <path d="M1220 150 v20 M1220 194 v20 M1188 182 h20 M1232 182 h20" stroke="#eec777" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

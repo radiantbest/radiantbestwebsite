@@ -1,0 +1,2 @@
+# Netlify: every page is a prerendered file (about.html, blog/<slug>.html), served at its clean URL
+# automatically, and unknown URLs get 404.html with a real 404 status. No rewrites needed.

@@ -1,0 +1,108 @@
+// Runs after `vite build` (see package.json "build").
+// Renders every route to its own static HTML file so each URL serves its real content, title,
+// description, canonical link and structured data before any JavaScript runs. Also writes
+// sitemap.xml, ads.txt and 404.html, then prints a short SEO check of every page.
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { SITE, ADSENSE } from '../src/config.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const dist = join(root, 'dist');
+const ssrDir = join(root, 'dist-ssr');
+const { render, POSTS } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+
+const STATIC_ROUTES = [
+  '/', '/about', '/services', '/what-sets-us-apart', '/ai-smart-coaching', '/testimonials',
+  '/blog', '/socials', '/inquiry', '/free-discovery-session', '/privacy-policy', '/terms',
+  '/thank-you/inquiry', '/thank-you/discovery-session', // noindex: left out of the sitemap automatically
+];
+// Pages where a paid visitor fills in a form or has just converted: no AdSense here, so ad clicks
+// don't lead people away from the form you paid to bring them to.
+const NO_ADSENSE = ['/inquiry', '/free-discovery-session', '/thank-you/inquiry', '/thank-you/discovery-session'];
+const routes = [...STATIC_ROUTES, ...POSTS.map((p) => `/blog/${p.slug}`)];
+
+const template = readFileSync(join(dist, 'index.html'), 'utf8');
+for (const marker of ['<!--page-head-->', '<!--app-html-->', '<!--adsense-->']) {
+  if (!template.includes(marker)) throw new Error(`index.html is missing the ${marker} marker`);
+}
+
+const pub = ADSENSE.client.trim();
+const adsenseHead = pub
+  ? `<meta name="google-adsense-account" content="${pub}" />\n    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${pub}" crossorigin="anonymous"></script>`
+  : '';
+
+// React writes the page's <title>, <meta> and <link> tags first; lift them into <head>.
+const HEAD_TAG = /^(?:<title>[\s\S]*?<\/title>|<meta\b[^>]*\/?>|<link\b[^>]*\/?>)/;
+function splitHead(html) {
+  const tags = [];
+  let rest = html;
+  for (let m = rest.match(HEAD_TAG); m; m = rest.match(HEAD_TAG)) {
+    tags.push(m[0].replace(/^<(title|meta|link)\b/, '<$1 data-prerendered'));
+    rest = rest.slice(m[0].length);
+  }
+  return { head: tags.join('\n    '), body: rest };
+}
+
+const fileFor = (route) => (route === '/' ? 'index.html' : `${route.slice(1)}.html`);
+
+async function writePage(route, file) {
+  const { head, body } = splitHead(await render(route));
+  const html = template
+    .replace('<!--page-head-->', head)
+    .replace('<!--adsense-->', NO_ADSENSE.includes(route) ? '' : adsenseHead)
+    .replace('<!--app-html-->', body);
+  const out = join(dist, file);
+  mkdirSync(dirname(out), { recursive: true });
+  writeFileSync(out, html);
+  return html;
+}
+
+const pages = {};
+for (const route of routes) pages[route] = await writePage(route, fileFor(route));
+await writePage('/404', '404.html');
+
+// sitemap.xml: blog posts carry their own dates; other pages use the build date.
+const today = new Date().toISOString().slice(0, 10);
+const postDate = Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, p.updated || p.date]));
+const indexable = routes.filter((r) => !/<meta data-prerendered name="robots" content="noindex/.test(pages[r]));
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${indexable.map((r) => `  <url><loc>${SITE.url}${r}</loc><lastmod>${postDate[r] || today}</lastmod></url>`).join('\n')}
+</urlset>
+`;
+writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+
+// ads.txt: AdSense checks this file. It is filled in from ADSENSE.client in src/config.js.
+writeFileSync(join(dist, 'ads.txt'), pub
+  ? `google.com, ${pub.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
+  : '# Set ADSENSE.client in src/config.js and rebuild: this file is then filled in automatically.\n');
+
+rmSync(ssrDir, { recursive: true, force: true });
+
+// ---- SEO check ----
+const text = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').trim();
+const problems = [];
+const seenTitle = new Map();
+const seenDesc = new Map();
+for (const [route, html] of Object.entries(pages)) {
+  const title = text((html.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [, ''])[1]);
+  const desc = (html.match(/<meta data-prerendered name="description" content="([^"]*)"/) || [, ''])[1];
+  const h1s = (html.match(/<h1\b/g) || []).length;
+  const canon = (html.match(/rel="canonical" href="([^"]*)"/) || [, ''])[1];
+  const imgsNoAlt = (html.match(/<img\b(?![^>]*\balt=)[^>]*>/g) || []).length;
+  if (!title) problems.push(`${route}: no <title>`);
+  else if (title.length > 65) problems.push(`${route}: title is ${title.length} chars (aim for ≤ 60): "${title}"`);
+  if (!desc) problems.push(`${route}: no meta description`);
+  else if (desc.length < 70 || desc.length > 160) problems.push(`${route}: description is ${desc.length} chars (aim for 120–158)`);
+  if (h1s !== 1) problems.push(`${route}: ${h1s} <h1> tags (want exactly 1)`);
+  const noindex = /name="robots" content="noindex/.test(html);
+  if (!noindex && canon !== SITE.url + route) problems.push(`${route}: canonical is "${canon}"`);
+  if (imgsNoAlt) problems.push(`${route}: ${imgsNoAlt} image(s) without alt`);
+  if (seenTitle.has(title)) problems.push(`${route}: same title as ${seenTitle.get(title)}`);
+  if (seenDesc.has(desc)) problems.push(`${route}: same description as ${seenDesc.get(desc)}`);
+  seenTitle.set(title, route);
+  seenDesc.set(desc, route);
+}
+console.log(`\nPrerendered ${routes.length} pages + 404.html, sitemap.xml (${indexable.length} URLs), ads.txt (${pub ? 'set' : 'placeholder'}).`);
+console.log(problems.length ? `SEO check, ${problems.length} note(s):\n  - ${problems.join('\n  - ')}` : 'SEO check: all pages pass.');

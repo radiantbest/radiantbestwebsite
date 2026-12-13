@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Visibility without burnout</title>
+  <desc id="desc">An abstract leader stands in a rising spotlight on one side of a level balance beam, counterweighted by a well-charged battery on the other side.</desc>
+  <defs>
+    <radialGradient id="glowPink" cx="0.3" cy="0.45" r="0.45">
+      <stop offset="0" stop-color="#ad3f78" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ad3f78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0.72" cy="0.55" r="0.42">
+      <stop offset="0" stop-color="#2fa597" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#2fa597" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#05080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080f" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d0569a" stop-opacity="0.42"/>
+      <stop offset="0.25" stop-color="#eec777" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#eec777" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="leader" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f08cc0"/>
+      <stop offset="1" stop-color="#ad3f78"/>
+    </linearGradient>
+    <linearGradient id="charge" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2fa597"/>
+      <stop offset="1" stop-color="#88d4cd"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c99a3e"/>
+      <stop offset="0.5" stop-color="#eec777"/>
+      <stop offset="1" stop-color="#c99a3e"/>
+    </linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#eff2fd" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0c1220"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="900" fill="url(#glowPink)"/>
+  <rect width="1600" height="900" fill="url(#glowMint)"/>
+
+  <!-- rising light: upward chevrons behind the leader -->
+  <g fill="none" stroke="#eec777" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+    <path d="M500 300 L560 252 L620 300" stroke-opacity="0.18"/>
+    <path d="M512 248 L560 210 L608 248" stroke-opacity="0.12"/>
+  </g>
+
+  <!-- spotlight -->
+  <path d="M440 156 L476 140 L668 588 L452 588 Z" fill="url(#beam)"/>
+  <rect x="420" y="128" width="64" height="36" rx="10" fill="#232b4a" stroke="#eec777" stroke-opacity="0.6" stroke-width="3" transform="rotate(66 452 146)"/>
+  <ellipse cx="560" cy="588" rx="112" ry="16" fill="#eec777" fill-opacity="0.28"/>
+
+  <!-- the leader (abstract) -->
+  <circle cx="560" cy="428" r="34" fill="url(#leader)"/>
+  <path d="M508 588 C508 516 528 476 560 476 C592 476 612 516 612 588 Z" fill="url(#leader)"/>
+  <rect x="474" y="586" width="172" height="40" rx="10" fill="#1d2438" stroke="#eff2fd" stroke-opacity="0.08" stroke-width="2"/>
+
+  <!-- battery: well-managed energy -->
+  <rect x="1012" y="376" width="56" height="22" rx="7" fill="#eff2fd" fill-opacity="0.75"/>
+  <rect x="970" y="394" width="140" height="232" rx="24" fill="#10182b" stroke="#eff2fd" stroke-opacity="0.75" stroke-width="6"/>
+  <rect x="988" y="568" width="104" height="42" rx="9" fill="url(#charge)"/>
+  <rect x="988" y="516" width="104" height="42" rx="9" fill="url(#charge)"/>
+  <rect x="988" y="464" width="104" height="42" rx="9" fill="url(#charge)"/>
+  <rect x="988" y="412" width="104" height="42" rx="9" fill="none" stroke="#88d4cd" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="6 6"/>
+  <path d="M1046 470 L1026 538 H1046 L1036 600 L1066 524 H1046 L1058 470 Z" fill="#0c1220" fill-opacity="0.55"/>
+
+  <!-- balance beam and fulcrum -->
+  <rect x="392" y="626" width="816" height="16" rx="8" fill="url(#bar)"/>
+  <path d="M800 642 L744 748 H856 Z" fill="#232b4a" stroke="#eec777" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="800" cy="634" r="12" fill="#0c1220" stroke="#eec777" stroke-width="4"/>
+  <path d="M640 750 H960" stroke="#eff2fd" stroke-opacity="0.14" stroke-width="2"/>
+
+  <!-- level indicator -->
+  <g stroke="#88d4cd" stroke-width="3" stroke-linecap="round" stroke-opacity="0.6">
+    <path d="M760 560 H840"/>
+    <path d="M800 548 V572"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#eec777">
+    <circle cx="690" cy="330" r="5"/>
+    <circle cx="1180" cy="330" r="4" fill="#88d4cd"/>
+    <circle cx="880" cy="250" r="3.5" fill-opacity="0.7"/>
+    <circle cx="1220" cy="520" r="3" fill="#d0569a"/>
+  </g>
+  <path d="M690 300 v18 M690 342 v18 M660 330 h18 M702 330 h18" stroke="#eec777" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>

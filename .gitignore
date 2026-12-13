@@ -1,0 +1,23 @@
+# Dependencies (reinstalled with `npm install`)
+node_modules/
+
+# Build output (regenerated with `npm run build`)
+dist/
+dist-ssr/
+
+# Local environment and secrets: never commit
+.env
+.env.*
+*.local
+supabase/.temp/
+supabase/.branches/
+
+# Logs and editor / OS clutter
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Coaching, mentoring and training</title>
+  <desc id="desc">Three overlapping circles: a gold circle with an open book for training, a pink circle with a folded map for mentoring and a mint circle with a compass for coaching, meeting in a bright centre.</desc>
+  <defs>
+    <radialGradient id="glowGold" cx="0.2" cy="0.2" r="0.45">
+      <stop offset="0" stop-color="#eec777" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#eec777" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowPink" cx="0.85" cy="0.2" r="0.45">
+      <stop offset="0" stop-color="#ad3f78" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ad3f78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowMint" cx="0.5" cy="0.95" r="0.5">
+      <stop offset="0" stop-color="#2fa597" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2fa597" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4d6" stop-opacity="0.9"/>
+      <stop offset="0.3" stop-color="#eec777" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#eec777" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.6" stop-color="#05080f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05080f" stop-opacity="0.55"/>
+    </radialGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#eff2fd" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0c1220"/>
+  <rect width="1600" height="900" fill="url(#dots)"/>
+  <rect width="1600" height="900" fill="url(#glowGold)"/>
+  <rect width="1600" height="900" fill="url(#glowPink)"/>
+  <rect width="1600" height="900" fill="url(#glowMint)"/>
+
+  <!-- orbit -->
+  <circle cx="800" cy="440" r="330" fill="none" stroke="#eff2fd" stroke-opacity="0.08" stroke-width="2" stroke-dasharray="4 12"/>
+  <circle cx="1130" cy="440" r="6" fill="#eff2fd" fill-opacity="0.3"/>
+  <circle cx="470" cy="440" r="6" fill="#eff2fd" fill-opacity="0.3"/>
+
+  <!-- three overlapping circles -->
+  <circle cx="694" cy="372" r="192" fill="#eec777" fill-opacity="0.1" stroke="#eec777" stroke-width="4"/>
+  <circle cx="906" cy="372" r="192" fill="#d0569a" fill-opacity="0.1" stroke="#d0569a" stroke-width="4"/>
+  <circle cx="800" cy="556" r="192" fill="#88d4cd" fill-opacity="0.1" stroke="#88d4cd" stroke-width="4"/>
+
+  <!-- bright centre: all three combined -->
+  <circle cx="800" cy="433" r="90" fill="url(#core)"/>
+  <path d="M800 401 C804 425 808 429 832 433 C808 437 804 441 800 465 C796 441 792 437 768 433 C792 429 796 425 800 401 Z" fill="#fff8e6"/>
+
+  <!-- training: open book -->
+  <g transform="translate(622 312)" fill="none" stroke="#eec777" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 4 C-18 -8 -44 -10 -62 -4 V54 C-44 48 -18 50 0 62 Z" fill="#eec777" fill-opacity="0.14"/>
+    <path d="M0 4 C18 -8 44 -10 62 -4 V54 C44 48 18 50 0 62 Z" fill="#eec777" fill-opacity="0.14"/>
+    <path d="M-46 12 H-16 M-46 26 H-16 M16 12 H46 M16 26 H46" stroke-width="3" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- mentoring: folded map with route and pin -->
+  <g transform="translate(978 312)" stroke="#d0569a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-62 -6 L-22 -18 L20 -6 L62 -18 V50 L20 62 L-22 50 L-62 62 Z" fill="#d0569a" fill-opacity="0.14"/>
+    <path d="M-22 -18 V50 M20 -6 V62" fill="none" stroke-opacity="0.6" stroke-width="3"/>
+    <path d="M-48 44 C-30 30 -10 40 6 22 S34 4 42 10" fill="none" stroke="#eff2fd" stroke-opacity="0.75" stroke-width="3" stroke-dasharray="2 8"/>
+    <path d="M42 -2 C52 -2 58 6 58 14 C58 26 42 40 42 40 C42 40 26 26 26 14 C26 6 32 -2 42 -2 Z" fill="#d0569a" stroke="#0c1220" stroke-width="3"/>
+    <circle cx="42" cy="13" r="5" fill="#0c1220" stroke="none"/>
+  </g>
+
+  <!-- coaching: compass -->
+  <g transform="translate(800 628)">
+    <circle r="54" fill="#88d4cd" fill-opacity="0.12" stroke="#88d4cd" stroke-width="5"/>
+    <circle r="40" fill="none" stroke="#88d4cd" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 6"/>
+    <path d="M14 -34 L6 6 L-14 34 L-6 -6 Z" fill="#88d4cd"/>
+    <path d="M14 -34 L-6 -6 L6 6 Z" fill="#eec777"/>
+    <circle r="6" fill="#0c1220" stroke="#88d4cd" stroke-width="3"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#vignette)"/>
+</svg>
