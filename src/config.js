@@ -21,13 +21,13 @@ export const SITE = {
 // page look unfinished to visitors and to Google's AdSense reviewers.
 export const SOCIAL = {
   whatsapp: `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello Radiant Best, I would like to know more about your coaching programmes.')}`,
-  instagram: '', // e.g. 'https://www.instagram.com/your-handle/'
-  linkedin: '',  // e.g. 'https://www.linkedin.com/in/your-profile/'
+  instagram: 'https://www.instagram.com/coaching.radiantbest/',
+  linkedin: 'https://www.linkedin.com/in/rohini-basangar/',
   youtube: '',   // e.g. 'https://www.youtube.com/@your-channel'
   email: `mailto:${SITE.email}`,
 };
 // Display handles for the Socials page (only shown when the matching link above is set).
-export const SOCIAL_HANDLES = { instagram: '', linkedin: 'Radiant Best', youtube: 'Radiant Best' };
+export const SOCIAL_HANDLES = { instagram: '@coaching.radiantbest', linkedin: 'Rohini Basangar', youtube: 'Radiant Best' };
 
 // Form delivery via Web3Forms (free, no server needed).
 // 1. Create a free access key at https://web3forms.com using the.radiantbest@gmail.com

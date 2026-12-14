@@ -102,6 +102,24 @@ export const TESTIMONIALS = [
     quote: 'Coaching with Rohini turned out to be a totally life-changing experience in professional as well as personal life. The coaching sessions were an eye-opener for me. They brought a new way of looking at things. Rohini is an extremely good listener; that is so important as she allows you to speak out everything that you’ve been carrying around for so long. Her questions made me dig deeper and think about things I had never paid attention to before. She has a knack to make one breakdown overwhelming situations into achievable goals and ensures we are tracking progress together. It’s a journey she chooses to be on. I am so glad to have met her, she is someone who can help you break your old patterns and provide you the structured process and coaching tools so that you can achieve your dreams.',
     color: 'sky',
   },
+  {
+    name: "Harshita Singh",
+    role: "HR at PhysicsWallah",
+    tag: "HR Leader",
+    photo: "/images/t-harshita.jpg",
+    highlight: "Through Rohini ma'am's guidance and support, I have experienced significant personal and professional growth.",
+    quote: "I am pleased to highly recommend Rohini ma'am as an exceptional coach. I had the privilege of participating in coaching sessions with her, which have been profoundly beneficial. Rohini ma'am has a remarkable ability to provide insightful advice, practical strategies, and an empathetic approach tailored to individual needs. The sessions were consistently well-structured, engaging, and focused on my specific goals, making me feel understood and empowered. Through Rohini ma'am's guidance and support, I have experienced significant personal and professional growth. Her dedication and expertise are evident in every interaction, and she truly made a positive impact on my journey. I am confident that anyone seeking professional coaching will greatly benefit from Rohini ma'am's exceptional skills and compassionate approach. I wholeheartedly recommend her to anyone looking to achieve their personal and professional aspirations.",
+    color: "mint",
+  },
+  {
+    name: "Simran Hada",
+    role: "People and Culture Leader, PhysicsWallah Ltd",
+    tag: "HR Leader",
+    photo: "/images/t-simran.jpg",
+    highlight: "Her sessions demonstrated a deep understanding of my dynamics and her approach helped me grow as a person.",
+    quote: "I am thankful to Rohini Ma’am for always being there for me as a Coach and a trusted partner in my leadership journey. Her sessions demonstrated a deep understanding of my dynamics and her approach helped me grow as a person. Her constructive feedback and actionable insights made me become a better listener, I started giving attention to details, became more patient, and managed the team effectively with empathy, fostering a more people-centric approach in my leadership. Coaching with Rohini Ma’am, Leaders can expect to gain valuable insights to make effective work strategies and navigate complex situations with more understanding, clarity and confidence.",
+    color: "magenta",
+  },
 ];
 
 // Coach profile (About page and home teaser)

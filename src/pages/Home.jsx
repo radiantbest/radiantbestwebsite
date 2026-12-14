@@ -8,7 +8,7 @@ import { COACHING_INTRO, TESTIMONIALS, COACH } from '../data/content.js';
 import { SERVICES, AUDIENCES, MODES } from '../data/services.js';
 import { POSTS } from '../data/blog.js';
 
-const TRUST = ['Marathon Group', 'Raymond Group', 'Gunnebo India', 'Sanvo Resorts', 'Swayam Realty', 'Dhirty Hands'];
+const TRUST = ['Marathon Group', 'Raymond Group', 'Gunnebo India', 'PhysicsWallah', 'Sanvo Resorts', 'Swayam Realty', 'Dhirty Hands'];
 
 export default function Home() {
   const t = TESTIMONIALS[3];

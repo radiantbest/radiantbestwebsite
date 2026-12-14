@@ -3,19 +3,20 @@
 import { SOCIAL, SOCIAL_HANDLES, SITE } from '../config.js';
 import { BRAND_PATHS, BRAND_COLORS } from '../data/brands.js';
 
-const channels = [
+const allChannels = [
   { key: 'whatsapp', name: 'WhatsApp', action: 'Chat with us', handle: SITE.phoneDisplay, href: SOCIAL.whatsapp },
   { key: 'instagram', name: 'Instagram', action: 'Follow', handle: SOCIAL_HANDLES.instagram || 'Radiant Best', href: SOCIAL.instagram },
   { key: 'linkedin', name: 'LinkedIn', action: 'Connect', handle: SOCIAL_HANDLES.linkedin, href: SOCIAL.linkedin },
   { key: 'youtube', name: 'YouTube', action: 'Subscribe', handle: SOCIAL_HANDLES.youtube, href: SOCIAL.youtube },
   { key: 'email', name: 'Email', action: 'Write to us', handle: SITE.email, href: SOCIAL.email },
 ];
-// A channel whose link is still blank in src/config.js (SOCIAL) shows as a "Coming soon" card that
-// isn't clickable. Paste the profile link there and it becomes a live card, nothing else to change.
+// Only channels with a link in src/config.js (SOCIAL) are shown. Paste a profile link there
+// (e.g. YouTube) and its card appears automatically, nothing else to change.
+const channels = allChannels.filter((c) => c.href);
 </script>
 
 <template>
-  <ul class="socials-grid">
+  <ul class="socials-grid" :style="{ '--cols': channels.length, '--cols-tab': channels.length === 4 ? 2 : 3 }">
     <li v-for="(c, i) in channels" :key="c.key" :style="{ '--brand': BRAND_COLORS[c.key], '--i': i }">
       <component
         :is="c.href ? 'a' : 'div'"
@@ -32,15 +33,14 @@ const channels = [
         <span class="social-name">{{ c.name }}</span>
         <span class="social-handle" :class="{ bw: c.handle === 'Radiant Best' }">{{ c.handle }}</span>
         <span v-if="c.href" class="social-action">{{ c.action }} <span aria-hidden="true">→</span></span>
-        <span v-else class="social-soon">Coming soon</span>
       </component>
     </li>
   </ul>
 </template>
 
 <style>
-.socials-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1024px) { .socials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.socials-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1024px) { .socials-grid { grid-template-columns: repeat(var(--cols-tab, 3), minmax(0, 1fr)); } }
 @media (max-width: 640px) { .socials-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 330px) { .socials-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .social-card { padding: 22px 10px 18px; } .social-icon { width: 56px; height: 56px; } .social-icon svg { width: 26px; height: 26px; } }
