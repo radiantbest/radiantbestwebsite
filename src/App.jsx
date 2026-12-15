@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import { InquiryProvider } from './components/InquiryContext.jsx';
+import { trackPageView } from './lib/tracking.js';
 import Home from './pages/Home.jsx';
 
 // Each page is its own route (no single-scroll site) and its own code-split chunk.
@@ -22,7 +23,7 @@ const ThankYou = lazy(() => import('./pages/ThankYou.jsx'));
 const LandingPage = lazy(() => import('./pages/LandingPage.jsx'));
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   useEffect(() => {
     if (hash) {
       // wait for lazy page to render, then scroll to the anchor
@@ -37,6 +38,7 @@ function ScrollManager() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [pathname, hash]);
+  useEffect(() => { trackPageView(); }, [pathname, search]);
   return null;
 }
 

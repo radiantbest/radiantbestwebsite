@@ -3,7 +3,7 @@ import { PageHero } from '../components/ui.jsx';
 import { SITE } from '../config.js';
 
 // Have a lawyer review this before launch. AdSense requires the advertising and cookie disclosures below.
-const UPDATED = '13 December 2026';
+const UPDATED = '15 December 2026';
 const site = SITE.url.replace('https://', '');
 const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
 const ext = (href, label) => <a href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
@@ -18,7 +18,8 @@ function Privacy() {
         <li><strong>What you send us.</strong> When you use the inquiry or discovery session form: your name, email address, mobile number, and, if you choose to add them, your company, designation, the service you are interested in, how you would like to be contacted and your message. If you call, email or WhatsApp us, we receive whatever you share there.</li>
         <li><strong>How you found us.</strong> When you arrive from an ad or a link, we note the source, campaign and search keyword in the web address (such as utm_source or Google’s gclid), the page you landed on, the site that referred you, your device type (mobile, tablet or desktop) and the date of your first visit. This is kept in your browser’s own storage (the first visit for up to 90 days, the current visit until you close the tab) and is only sent to us if you submit a form, together with your form details, so we know which advertising brings genuine enquiries. It never includes anything you type unless you submit.</li>
         <li><strong>What else your browser stores for this site.</strong> Whether the inquiry pop-up has already shown, the date you last sent the form, and, for up to six hours, a copy of your submission so the thank-you page can show it back to you. These stay on your device and you can clear them in your browser settings.</li>
-        <li><strong>Advertising cookies and measurement.</strong> We use Google Ads, and may use Google Analytics and Google AdSense, which use cookies as described below.</li>
+        <li><strong>How the site is used.</strong> We use Google Analytics to count visits and see which pages are read, as described below.</li>
+        <li><strong>Advertising cookies and measurement.</strong> We use Google Ads and Google Analytics, and may use Google AdSense, which use cookies as described below.</li>
       </ul>
       <p>Our fonts are stored on our own server, so loading a page does not send your data to a font service.</p>
 
@@ -41,6 +42,13 @@ function Privacy() {
         <li>With remarketing, Google may show our ads to people who have visited this site, on Google Search and on other sites and apps. Google uses cookies to do this.</li>
         <li>You can turn off personalised ads, including remarketing, in {ext('https://myadcenter.google.com', 'My Ad Center')} or {ext('https://adssettings.google.com', 'Google Ads Settings')}.</li>
         <li>For visitors in the European Economic Area, the UK and Switzerland, Google’s advertising and measurement cookies stay off by default (Google Consent Mode) unless you give consent. See {ext('https://business.safety.google/privacy/', 'Google’s business data responsibility')} for how Google handles this data.</li>
+      </ul>
+      <p><strong>Google Analytics.</strong> We use Google Analytics to understand how visitors use this site, so we can improve it:</p>
+      <ul>
+        <li>Google Analytics sets cookies on your device and records the pages you view, how long you stay, how you arrived (for example from a search or an ad), your device and browser type, and your approximate location (city or region, worked out from your IP address, which Google Analytics does not store or show us).</li>
+        <li>When you submit a form, it records that an enquiry was sent and which service it was about, never your name, email, phone number or message.</li>
+        <li>We see this only as totals and trends; we cannot identify you from it. Google keeps this data for up to 14 months.</li>
+        <li>You can stop Google Analytics from collecting data about your visits with the {ext('https://tools.google.com/dlpage/gaoptout', 'Google Analytics opt-out browser add-on')}, or by blocking or deleting cookies in your browser.</li>
       </ul>
       <p><strong>Google AdSense.</strong> We may display advertisements on this site through Google AdSense. In connection with that:</p>
       <ul>
@@ -115,7 +123,7 @@ export default function Legal({ kind }) {
       <Seo
         title={title}
         description={isPrivacy
-          ? 'How Radiant Best collects, uses and protects your personal data, including inquiry forms, cookies and Google AdSense ads, and how to exercise your rights.'
+          ? 'How Radiant Best collects, uses and protects your data: inquiry forms, cookies, Google Analytics and Google ads, and how to exercise your rights.'
           : 'The terms that apply when you use the Radiant Best website: use of content, coaching engagements, advertising, external links and how to contact us.'}
       />
       <PageHero title={title} lead={`Last updated ${UPDATED}`} crumbs={[{ label: title }]} />

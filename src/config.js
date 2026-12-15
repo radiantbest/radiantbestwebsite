@@ -89,7 +89,10 @@ export const ADS = {
   // If you switch this on, Google receives a hashed copy of the lead's email and phone: update the
   // "Google Ads" bullet in the privacy policy (src/pages/Legal.jsx), which says we never send them.
   enhancedConversions: false,
-  ga4Id: '', // optional Google Analytics 4 id, e.g. 'G-XXXXXXXXXX'
+  // Google Analytics 4 (property "radiantbest.com", account "Radiant Best"). Page views are sent by
+  // the site itself on every route change (src/lib/tracking.js), so in the GA web stream's Enhanced
+  // measurement settings "Page changes based on browser history events" stays OFF to avoid doubles.
+  ga4Id: 'G-PFNFTY45CY',
 };
 
 // Pop-up behaviour for the inquiry form.

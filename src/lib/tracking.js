@@ -75,7 +75,8 @@ function loadGoogleTag() {
   g('consent', 'default', all('granted'));
   g('js', new Date());
   if (ADS.googleAdsId) g('config', ADS.googleAdsId, { allow_enhanced_conversions: !!ADS.enhancedConversions });
-  if (ADS.ga4Id) g('config', ADS.ga4Id);
+  // Page views are sent by trackPageView() once each page has rendered its own title.
+  if (ADS.ga4Id) g('config', ADS.ga4Id, { send_page_view: false });
   const s = document.createElement('script');
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`;
@@ -108,6 +109,34 @@ export function initTracking() {
   try { captureAttribution(); } catch { /* storage blocked */ }
   loadGoogleTag();
   document.addEventListener('click', onClick, true);
+}
+
+/* ---------------- Page views (GA4) ---------------- */
+// Called on every route change. Lazy pages set their <title> a moment after the URL changes, so
+// this waits (up to 2 s) for the new title before reporting, and never reports a page twice
+// in a row (hash jumps within a page are not new page views).
+let lastPage = '';
+let lastHref = '';
+export function trackPageView() {
+  if (!tagOn() || !ADS.ga4Id) return;
+  const page = window.location.pathname + window.location.search;
+  if (page === lastPage) return;
+  const first = !lastPage;
+  const referrer = first ? document.referrer : lastHref;
+  const href = window.location.href.split('#')[0];
+  const before = document.title;
+  lastPage = page;
+  lastHref = href;
+  const send = () => window.gtag('event', 'page_view', { page_location: href, page_title: document.title, page_referrer: referrer });
+  // On first load the prerendered <title> is swapped for React's own, so it can briefly be empty.
+  const ready = () => document.title && (first || document.title !== before);
+  let tries = 0;
+  const wait = () => {
+    if (lastPage !== page) return; // the visitor already moved on; that page reports itself
+    if (ready() || tries++ >= 20) send();
+    else setTimeout(wait, 100);
+  };
+  setTimeout(wait, 0);
 }
 
 /* ---------------- Leads ---------------- */
