@@ -83,7 +83,7 @@ function Privacy() {
 function Terms() {
   return (
     <>
-      <p>These terms apply to your use of {site}. By using the site you accept them. If you do not, please do not use the site.</p>
+      <p>These terms apply to your use of {site}. By using the site you agree to them; if you don’t agree, please stop using it.</p>
 
       <h2>Information, not advice</h2>
       <p>Articles and other material on this site are general information about leadership and coaching. They are not medical, psychological, legal or financial advice, and coaching is not therapy. If you are dealing with a mental health concern, please speak to a qualified professional.</p>
