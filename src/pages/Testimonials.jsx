@@ -105,19 +105,15 @@ export default function Testimonials() {
   useScrollVar(heroRef, '--hp');
   useScrollVar(stageRef, '--sp');
 
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Radiant Best',
-    review: TESTIMONIALS.map((t) => ({ '@type': 'Review', author: { '@type': 'Person', name: t.name }, reviewBody: t.quote })),
-  };
-
+  // No Review structured data here on purpose: Google treats reviews a business publishes about itself
+  // ("self-serving reviews") as ineligible, and marking them up risks a spammy-structured-data action.
+  // Genuine reviews belong on the Google Business Profile.
   return (
     <>
       <Seo
         title="Client Testimonials"
         description="What leaders and entrepreneurs say about coaching with Rohini Basangar at Radiant Best: clarity, structure, stress management and life-changing growth."
-        jsonLd={[ld, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Testimonials', path: '/testimonials' }])]}
+        jsonLd={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Testimonials', path: '/testimonials' }])}
       />
 
       <section className="t-hero" ref={heroRef}>
