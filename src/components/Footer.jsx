@@ -32,6 +32,7 @@ export default function Footer() {
             <li><Link to="/ai-smart-coaching">AI Smart Coaching</Link></li>
             <li><Link to="/testimonials">Testimonials</Link></li>
             <li><Link to="/blog">Blog: Coaching Nuggets</Link></li>
+            <li><Link to="/faq">FAQs</Link></li>
             <li><Link to="/socials">Socials</Link></li>
             <li><Link to="/inquiry">Inquiry</Link></li>
           </ul>

@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/components.css';
 import './styles/pages.css';
 import './styles/infographics.css';
+import './styles/faq.css';
 import App from './App.jsx';
 import { initTracking } from './lib/tracking.js';
 

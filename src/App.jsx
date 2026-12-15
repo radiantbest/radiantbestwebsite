@@ -14,6 +14,7 @@ const AiSmartCoaching = lazy(() => import('./pages/AiSmartCoaching.jsx'));
 const Testimonials = lazy(() => import('./pages/Testimonials.jsx'));
 const Blog = lazy(() => import('./pages/Blog.jsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
+const Faq = lazy(() => import('./pages/Faq.jsx'));
 const Socials = lazy(() => import('./pages/Socials.jsx'));
 const Inquiry = lazy(() => import('./pages/Inquiry.jsx'));
 const Discovery = lazy(() => import('./pages/Discovery.jsx'));
@@ -63,6 +64,7 @@ export default function App() {
             <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/faq" element={<Faq />} />
             <Route path="/socials" element={<Socials />} />
             <Route path="/inquiry" element={<Inquiry />} />
             <Route path="/free-discovery-session" element={<Discovery />} />

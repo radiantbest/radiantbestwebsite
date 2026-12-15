@@ -91,6 +91,8 @@ function conversion(name, extra = {}) {
 function analytics(event, params = {}) {
   if (tagOn() && ADS.ga4Id) window.gtag('event', event, params);
 }
+/** A Google Analytics event from anywhere in the site, e.g. trackEvent('faq_open', { faq_question }). */
+export const trackEvent = (event, params) => analytics(event, params);
 
 // Phone and WhatsApp taps anywhere on the site (header, footer, contact cards, floating button).
 function onClick(e) {

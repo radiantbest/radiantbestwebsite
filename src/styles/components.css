@@ -152,7 +152,10 @@ em.serif-it { font-family: var(--font-serif); font-style: italic; font-weight: 4
 @media (max-width: 1360px) {
   .main-nav a { padding: 8px 7px; font-size: 11.5px; letter-spacing: 0.07em; }
 }
-@media (min-width: 1221px) and (max-width: 1460px) {
+@media (min-width: 1501px) {
+  .main-nav a { padding-inline: 8px; } /* nine links plus the full button label fit the 1440px header */
+}
+@media (min-width: 1221px) and (max-width: 1500px) {
   /* full nav + brand tagline leave no room for the long button label here */
   .header-actions .discovery-full { display: none; }
   .header-actions .discovery-short { display: inline; }
