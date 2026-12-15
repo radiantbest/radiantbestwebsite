@@ -93,7 +93,7 @@ export default function About() {
           <Reveal className="phil-quote">
             <Quote aria-hidden="true" />
             <p>{COACH.philosophy.quote}</p>
-            <p className="phil-quote-by">– Rohini Basangar</p>
+            <p className="phil-quote-by">– {COACH.philosophy.quoteBy}</p>
           </Reveal>
         </div>
       </section>

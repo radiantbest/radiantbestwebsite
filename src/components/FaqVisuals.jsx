@@ -22,9 +22,9 @@ function Fig({ kind, title, children, caption }) {
 
 function Compare() {
   const rows = [
-    [Compass, 'Coaching', 'You find the answer. The coach asks the questions.', 'mint'],
+    [Compass, 'Coaching', 'Your thinking leads; the coach’s questions sharpen it.', 'mint'],
     [Sprout, 'Mentoring', 'A mentor shares advice from their own experience.', 'gold'],
-    [Wrench, 'Consulting', 'A consultant diagnoses the problem and prescribes the fix.', 'pink'],
+    [Wrench, 'Consulting', 'A specialist assesses the issue and recommends the fix.', 'pink'],
     [GraduationCap, 'Training', 'A trainer teaches a set skill, often to a group.', 'sky'],
   ];
   return (
@@ -48,12 +48,12 @@ function WhyHow() {
       <div className="fv-axis">
         <div className="fv-side left">
           <strong>Therapy</strong>
-          <span>Looks back to heal: <em>why?</em></span>
+          <span>Heals and works through <em>the past</em></span>
         </div>
         <div className="fv-line" aria-hidden="true"><i className="l" /><b className="now">Now</b><i className="r" /></div>
         <div className="fv-side right">
           <strong>Coaching</strong>
-          <span>Looks ahead to act: <em>how?</em></span>
+          <span>Builds skills for <em>the future</em></span>
         </div>
       </div>
     </Fig>
@@ -63,7 +63,7 @@ function WhyHow() {
 function Timeline() {
   const sessions = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
   return (
-    <Fig kind="timeline" title="A typical engagement" caption="Most engagements run four to six months, with a session of one to two hours every two to four weeks.">
+    <Fig kind="timeline" title="A typical engagement" caption="Expect roughly four to six months, meeting for an hour or two every two to four weeks.">
       <div className="fv-track" aria-hidden="true">
         <span className="fv-fill" />
         <span className="fv-range"><b>4 to 6 months</b></span>

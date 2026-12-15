@@ -35,7 +35,7 @@ export const SERVICES = [
     tagline: 'Develop each person while getting the whole team pulling in the same direction.',
     who: 'Leadership teams, project teams and teams in transition.',
     points: [
-      ['The team is the client.', 'Team coaching is a co-creative, reflective process on team dynamics to reach a shared purpose.'],
+      ['The team is the client.', 'We coach the team as a whole, so it can see how it really works together and agree how to reach the goals it shares.'],
       ['Not training or facilitation.', 'We help the team find its own answers instead of delivering a programme to it.'],
       ['Dynamics made visible.', 'Trust, roles, conflict and decision patterns are explored together.'],
       ['Experiments that stick.', 'The team designs and tests new ways of working in real time.'],
@@ -59,7 +59,7 @@ export const SERVICES = [
     who: 'Women managers and senior leaders, and the organisations investing in their pipeline.',
     points: [
       ['The system as well as the person.', 'We look at stereotypes, visibility and who gets stretch assignments, alongside confidence and imposter thinking.'],
-      ['1:1 + peer circles.', 'Individual coaching combined with group coaching builds social capital.'],
+      ['1:1 + peer circles.', 'One-to-one coaching paired with small peer groups builds a network of support that lasts beyond the programme.'],
       ['Manager in the loop.', 'Three-way check-ins with the line manager turn private insight into real opportunity.'],
       ['Sustainable ambition.', 'Boundaries, energy and values-led goals, so that success doesn’t cost wellbeing.'],
     ],
@@ -71,7 +71,7 @@ export const SERVICES = [
       ['Stretch experiments', 'Visible assignments and sponsorship asks'],
       ['Review and sustain', 'Progress, wins and next ambition'],
     ],
-    icf: 'Cultivates Trust and Safety; Evokes Awareness; bias awareness (2025 update).',
+    icf: 'Cultivates Trust and Safety; Evokes Awareness.',
     icon: 'Crown',
   },
   {

@@ -137,6 +137,7 @@ export const COACH = {
   philosophy: {
     lead: 'Leadership failure is rarely about competence. More often it comes from outdated leadership styles and the gap between how leaders see themselves and how others experience them.',
     quote: 'You can’t stop the waves, but you can learn to surf.',
+    quoteBy: 'Jon Kabat-Zinn', // from Wherever You Go, There You Are (1994): always credit him, not Rohini
     phases: [
       { title: 'Awareness', text: 'Closing the gap between how you see yourself and how others experience you. Blind spots come up safely, through powerful questions, reflection and feedback.' },
       { title: 'Action', text: 'Turning insight into experiments on the job. Small, deliberate changes in behaviour, tried between sessions and reviewed together.' },

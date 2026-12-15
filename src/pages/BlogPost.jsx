@@ -62,7 +62,7 @@ export default function BlogPost() {
     description: post.description,
     image: SITE.url + shareImage,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated || post.date,
     author: { '@type': 'Person', '@id': `${SITE.url}/about#rohini`, name: COACH.name, url: `${SITE.url}/about` },
     publisher: { '@type': 'Organization', name: 'Radiant Best', logo: { '@type': 'ImageObject', url: `${SITE.url}/favicon-512.png` } },
     mainEntityOfPage: url,
@@ -90,6 +90,7 @@ export default function BlogPost() {
       />
       <meta name="keywords" content={post.keywords.join(', ')} />
       <meta property="article:published_time" content={post.date} />
+      {post.updated && <meta property="article:modified_time" content={post.updated} />}
       <ReadingProgress />
 
       <article className="post">

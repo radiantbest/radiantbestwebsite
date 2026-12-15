@@ -208,7 +208,7 @@ const PHASES = [
       'Agree with your manager what success looks like at 90 days and at one year',
       'Hold one-to-ones with every team member',
       'Map who depends on your team, and who your team depends on',
-      'Assess which strengths got you here and which habits may hold you back',
+      'Assess which strengths earned the promotion and which habits may now hold you back',
     ],
     note: 'Ask more questions than you answer.',
   },
@@ -441,7 +441,7 @@ function CoachingMentoringTraining() {
 
       <p className="ig-outcome">
         <Lightbulb {...ICON} />
-        <span><strong>Good plans often use all three:</strong> training builds the skill, mentoring shows how it applies locally and coaching makes the change stick.</span>
+        <span><strong>Good plans often use all three:</strong> training for the know-how, a mentor for the inside view, and a coach to turn both into lasting habits.</span>
       </p>
 
       <figcaption className="ig-caption">How coaching, mentoring and training differ, and which development gap each one is best suited to.</figcaption>

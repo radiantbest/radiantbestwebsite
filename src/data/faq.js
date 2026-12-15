@@ -14,7 +14,7 @@ export const FAQ_CATEGORIES = [
       {
         "id": "what-is-leadership-coaching",
         "q": "What is leadership coaching?",
-        "short": "Leadership coaching is a one-to-one partnership in which a trained coach helps a manager, executive or founder build self-awareness, make better decisions and lead people more effectively. At its best, coaching is a thought-provoking, creative partnership that helps people reach their full personal and professional potential.",
+        "short": "Leadership coaching is a one-to-one partnership in which a trained coach helps a manager, executive or founder build self-awareness, make better decisions and lead people more effectively. Rather than handing over a formula, the coach uses sharp questions and honest feedback so the leader works out their own way forward and puts it into practice at work.",
         "body": [
           "Unlike a training programme, leadership coaching has no fixed curriculum. The agenda comes from the leader’s real challenges: a difficult stakeholder, a new role, a team that is not delivering, or the next step up.",
           "Leaders typically use coaching to work on:",
@@ -48,7 +48,7 @@ export const FAQ_CATEGORIES = [
               "Review progress regularly and adjust the focus as the leader grows"
             ]
           },
-          "A good coach is both a guide and a mirror, helping you see the path ahead more clearly while reflecting your own strengths and potential back to you."
+          "Think of a coach as a thinking partner who also holds up a mirror: they challenge your reasoning and show you the strengths and patterns that are hard to see in yourself."
         ],
         "help": "Rohini brings two decades of corporate HR and business leadership to every conversation, so she understands the pressures leaders face from the inside. Her Awareness–Action–Acceptance approach turns each session into change you can see at work."
       },
@@ -76,9 +76,9 @@ export const FAQ_CATEGORIES = [
           "The International Coaching Federation draws these distinctions:",
           {
             "bullets": [
-              "Mentoring: a long-term relationship in which an experienced person shares lessons, advice and encouragement from their own journey.",
-              "Consulting: an expert is brought in to diagnose the problem, prescribe a solution and sometimes implement it.",
-              "Coaching: rather than giving advice, the coach asks questions that help you discover your strengths, set clear goals and create your own path, so the growth is sustainable and tailored to you."
+              "Mentoring: a senior practitioner passes on what their own career has taught them, through advice, introductions and encouragement over time.",
+              "Consulting: a specialist assesses the situation and recommends the fix, and is sometimes hired to deliver it too.",
+              "Coaching: the coach works through questions rather than advice, so the leader builds their own insight, goals and plan, and owns the result long after the engagement ends."
             ]
           },
           "Training adds structured knowledge and skills. Many organisations combine all four: training builds knowledge, mentoring passes on experience, and coaching makes new behaviour stick."
@@ -89,10 +89,10 @@ export const FAQ_CATEGORIES = [
       {
         "id": "is-coaching-the-same-as-therapy",
         "q": "Is coaching the same as therapy?",
-        "short": "No. Therapy helps people heal and recover from past pain, emotional difficulties or mental-health challenges, and often explores “why”. Coaching is future-focused and helps people take action towards goals, focusing on “how”. Professional coaches keep this distinction clear and refer clients to other professionals when that would serve them better.",
+        "short": "No. Therapy is a clinical space for healing, often working through past experiences, emotional distress or mental-health concerns. Leadership coaching starts from where you are today and looks ahead, to performance, decisions and growth at work. A professional coach knows where that line sits and will suggest other support when it is needed.",
         "body": [
-          "Professional coaching standards require coaches to keep clear boundaries between coaching, consulting, psychotherapy and other support professions, and to refer clients on when that is the right step.",
-          "Coaching and therapy can work well alongside each other. For deep-rooted issues, a coach may step back or work in tandem with a therapist."
+          "Keeping these roles separate is part of a coach’s professional ethics: a coach should be clear about what coaching can and cannot do, and point a client towards a counsellor, therapist or other specialist when that would help more.",
+          "The two can sit side by side. A leader may see a therapist for personal matters while working with a coach on leadership goals, and a good coach will pause the coaching if therapy needs to come first."
         ],
         "help": "Rohini follows the ICF Code of Ethics, so coaching with Radiant Best always stays within its proper boundaries. If another kind of support would serve you better, she will tell you.",
         "viz": "why-how"
@@ -143,7 +143,7 @@ export const FAQ_CATEGORIES = [
       {
         "id": "how-do-i-choose-a-leadership-coach",
         "q": "How do I choose a leadership coach?",
-        "short": "Choose a coach with recognised training and credentials (such as an ICF ACC, PCC or MCC), relevant leadership experience, a clear process and strong chemistry with you. A good rule is to meet at least three coaches and ask each for references before you decide.",
+        "short": "Choose a coach with recognised training and credentials (such as an ICF ACC, PCC or MCC), relevant leadership experience, a clear process and strong chemistry with you. Speak to two or three coaches before deciding, and ask to talk to leaders they have coached.",
         "body": [
           "Questions worth asking every coach you meet:",
           {
@@ -156,7 +156,7 @@ export const FAQ_CATEGORIES = [
               "How often will we meet, and can sessions be in person or online?"
             ]
           },
-          "Then trust your experience of the first conversation. Ask yourself: do I feel heard and understood, does the coach’s style resonate with me, and is this someone I can trust and feel motivated by?"
+          "Then trust your instincts from that first conversation. Did you feel listened to? Did the coach challenge you without judging you? Would you be comfortable telling this person what is really going on at work?"
         ],
         "help": "Book a free discovery session with Rohini Basangar to experience her coaching style before you commit. You will leave with a clear sense of fit, focus and next steps."
       },
@@ -165,7 +165,7 @@ export const FAQ_CATEGORIES = [
         "q": "How much does executive coaching cost in India?",
         "short": "Executive coaching fees in India vary with the coach’s credentials and experience, the seniority of the leader, the length of the engagement and whether assessments such as 360-degree feedback are included. Coaches usually charge either per session or a package fee for a defined engagement over several months.",
         "body": [
-          "Coaching fees vary greatly with the coach’s experience, credentials and specialisation. Some coaches charge per session; others offer a package rate for a longer engagement. The main cost factors are:",
+          "There is no standard rate. Fees depend on the coach’s experience, credentials and specialism, and coaches either bill session by session or agree one fee for a defined engagement. The main cost factors are:",
           {
             "bullets": [
               "The coach’s ICF credential level and leadership background",
@@ -201,9 +201,9 @@ export const FAQ_CATEGORIES = [
       {
         "id": "how-long-does-leadership-coaching-take",
         "q": "How long does leadership coaching take?",
-        "short": "Most coaching engagements last between four and six months, with each session lasting one to two hours. Leadership and executive engagements commonly run from three months to a year, with sessions every two to four weeks so the leader has time to practise new behaviour between conversations.",
+        "short": "A typical leadership coaching engagement runs for around four to six months, with a one- to two-hour session every two to four weeks. Senior executive engagements can extend to a year. The gaps between sessions matter: they give the leader time to try new behaviour at work and bring back real results.",
         "body": [
-          "The right length depends on the goal. A transition into a new role may need a focused 90-day plan, while developing a CXO or building a team’s ways of working usually benefits from a longer partnership. Between sessions, a coach may suggest reflection or practice to get the most from the engagement."
+          "The right length depends on the goal. A transition into a new role may need a focused 90-day plan, while developing a CXO or building a team’s ways of working usually benefits from a longer partnership. Much of the progress happens between sessions, as the leader applies what was discussed and notices what changes."
         ],
         "help": "Radiant Best sets the length and rhythm of each engagement around your goals, from focused 90-day transitions to longer CXO partnerships.",
         "viz": "timeline"
@@ -220,7 +220,7 @@ export const FAQ_CATEGORIES = [
       {
         "id": "is-leadership-coaching-confidential-what-does-hr-get-to-see",
         "q": "Is leadership coaching confidential? What does HR get to see?",
-        "short": "Yes. Professional coaching ethics require a coach to protect everything shared in the coaching relationship, unless there is a legal requirement, a risk of harm, or the client’s written consent. In sponsored coaching, what HR sees is agreed in writing at the start: usually goals, attendance and progress themes, never session content.",
+        "short": "Yes. Confidentiality is a core rule of professional coaching ethics: what a leader shares stays private unless they agree in writing, the law requires disclosure, or someone’s safety is at risk. In sponsored coaching, what HR sees is agreed in writing at the start: usually goals, attendance and progress themes, never session content.",
         "body": [
           "A clear three-way agreement between the leader, the sponsor (often HR or the line manager) and the coach sets out the goals, each person’s role and exactly what will be reported. This protects the trust that makes coaching work, while giving the organisation the evidence it needs."
         ],
@@ -331,7 +331,7 @@ export const FAQ_CATEGORIES = [
               "Facilitates Client Growth"
             ]
           },
-          "The 2025 framework is based on a job analysis of over 3,000 coaches worldwide. It keeps these eight competencies, with refined language and targeted improvements, including new sub-competencies."
+          "The current framework, introduced in 2025, was shaped by research with around 3,000 coaches worldwide. The eight competencies stayed the same; the update sharpened their wording and added several new sub-competencies."
         ],
         "help": "Each Radiant Best service is mapped to specific ICF competencies, from Establishing and Maintaining Agreements in corporate engagements to Evoking Awareness in executive coaching.",
         "viz": "competencies"

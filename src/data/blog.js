@@ -59,6 +59,7 @@ export const POSTS = [
     keywords: ['leadership derailment', 'self-awareness in leadership', '360 degree feedback', 'executive coaching India', 'leadership blind spots'],
     category: 'Self-Leadership',
     date: '2026-11-14',
+    updated: '2026-12-15', // sources credited and wording revised after a plagiarism check
     readMins: 7,
     cover: '/images/blog/self-awareness-gap-why-leaders-derail.jpg',
     coverAlt: 'A round mirror set in moss on the ground, reflecting the sky and clouds',
@@ -92,7 +93,7 @@ export const POSTS = [
       { p: 'Treat feedback as information about your impact, not a verdict on your worth. If your organisation has a leadership competency framework, use it as the yardstick for your goals. And find someone, a coach or a peer you trust, who will tell you clearly and kindly what they see.' },
     ],
     faq: [
-      { q: 'What is leadership derailment?', a: 'It is when a leader who was expected to progress plateaus, is moved aside or leaves, usually because of behavioural blind spots rather than technical ability.' },
+      { q: 'What is leadership derailment?', a: 'Derailment is when a leader everyone expected to keep rising stalls, is sidelined or exits. Research by the Center for Creative Leadership has long found the cause is usually behaviour and relationships, not technical ability.' },
       { q: 'How does a 360 assessment help in coaching?', a: 'It brings in structured, confidential feedback from several perspectives, so coaching goals are based on how others actually experience the leader.' },
     ],
   },
@@ -104,6 +105,7 @@ export const POSTS = [
     keywords: ['first time manager tips', '90 day plan new manager', 'emergent leadership coaching', 'how to delegate', 'high potential employees'],
     category: 'Career Transitions',
     date: '2026-10-30',
+    updated: '2026-12-15', // sources credited and wording revised after a plagiarism check
     readMins: 7,
     cover: '/images/blog/first-time-manager-90-day-plan.jpg',
     coverAlt: 'A blank monthly planner with two pens resting on it',
@@ -123,7 +125,7 @@ export const POSTS = [
         'Agree expectations with your manager. What does success look like at 90 days, and at one year?',
         'Hold a one-to-one with every team member. Ask what is working, what gets in the way and how they like to be supported.',
         'Map your stakeholders: who depends on your team, and who does your team depend on?',
-        'Be honest with yourself about which strengths got you here and which habits might now hold you back.',
+        'Be honest with yourself about which strengths earned you the promotion and which habits might now hold you back. As Marshall Goldsmith’s book title puts it, what got you here won’t get you there.',
       ] },
       { tip: 'Coaching nugget: In your first month, ask more questions than you answer.' },
       { h2: 'Days 31 to 60: shift from doing to leading' },
@@ -198,6 +200,7 @@ export const POSTS = [
     keywords: ['coaching vs mentoring', 'what is leadership coaching', 'ICF coaching', 'leadership development', 'executive coach Mumbai'],
     category: 'Coaching Explained',
     date: '2026-10-02',
+    updated: '2026-12-15', // sources credited and wording revised after a plagiarism check
     readMins: 5,
     cover: '/images/blog/coaching-vs-mentoring-vs-training.jpg',
     coverAlt: 'A vintage brass compass on a dark wooden surface',
@@ -210,7 +213,7 @@ export const POSTS = [
       { h2: 'Mentoring passes on experience' },
       { p: 'A mentor is usually someone more senior who shares their experience, advice and contacts. Mentoring helps when you need to understand a career path, find your way around an organisation or learn “how things are done here”.' },
       { h2: 'Coaching helps you find your own answers' },
-      { p: 'In coaching, a trained coach helps you look at your challenges, recognise your strengths, question limiting beliefs and decide what to do. The International Coaching Federation describes it as partnering with clients in a thought-provoking and creative process that inspires them to maximise their personal and professional potential.' },
+      { p: 'In coaching, a trained coach helps you look at your challenges, recognise your strengths, question limiting beliefs and decide what to do. The International Coaching Federation (ICF) defines coaching as “partnering with clients in a thought-provoking and creative process that inspires them to maximize their personal and professional potential.”' },
       { p: 'A coach does not need to know your industry better than you do. Their skill lies in listening, asking the right questions and holding you to the changes you have chosen.' },
       { h2: 'How to choose' },
       { ul: [
@@ -218,7 +221,7 @@ export const POSTS = [
         'If the gap is context or connections, choose mentoring.',
         'If the gap is mindset, behaviour, decision-making or a transition, choose coaching.',
       ] },
-      { tip: 'Coaching nugget: Good development plans often use all three. Training builds the skill, mentoring shows how it applies in your organisation, and coaching makes the change stick.' },
+      { tip: 'Coaching nugget: Strong development plans rarely pick just one. Use training for the know-how, a mentor for the inside view of how things really work, and a coach to turn both into habits that last.' },
       { h2: 'If you choose coaching, check for these' },
       { ul: [
         'A clear agreement on goals, confidentiality and roles, including the sponsor where there is one.',
@@ -241,6 +244,7 @@ export const POSTS = [
     keywords: ['executive coaching ROI', 'measure coaching impact', 'corporate coaching programme', 'HR leadership development', 'coaching for organisations'],
     category: 'Coaching ROI',
     date: '2026-09-18',
+    updated: '2026-12-15', // sources credited and wording revised after a plagiarism check
     readMins: 6,
     cover: '/images/blog/measuring-roi-of-executive-coaching.jpg',
     coverAlt: 'A hand-drawn line graph on paper with a metal ruler and two pens',
@@ -251,6 +255,7 @@ export const POSTS = [
       { h2: 'Agree the outcomes before the first session' },
       { p: 'Measurement starts before coaching does. In a three-way agreement, the coachee, sponsor and coach agree two or three development goals and what observable change would look like. “Delegates ownership of the monthly forecast to the team” can be measured. “Becomes more strategic” cannot, until someone defines it.' },
       { h2: 'Four levels of impact' },
+      { p: 'A practical framework is the Kirkpatrick model, which L&D teams use to evaluate development at four levels. Adapted for executive coaching, the questions become:' },
       { ol: [
         'Reaction: is the coachee engaged, and finding the sessions useful?',
         'Learning: what new awareness, perspectives or skills has the leader gained?',
@@ -261,7 +266,7 @@ export const POSTS = [
       { h2: 'Report themes, protect content' },
       { p: 'Sponsors need to know the coaching is working. They do not need to know what was said. A well-run programme reports attendance, progress against agreed goals and anonymised themes across a group, and never the content of individual conversations.' },
       { h2: 'Putting a number on it' },
-      { p: 'Where it helps, translate outcomes into money. If coaching helps you keep a high-performing manager, you avoid the cost of replacing them, which is often a multiple of their annual salary. If a new leader reaches full productivity two months sooner, that time has a value too. Keep the estimates conservative and have the coachee and sponsor agree them.' },
+      { p: 'Where it helps, translate outcomes into money. If coaching helps you keep a high-performing manager, you avoid the cost of replacing them, which Gallup estimates at between half and twice their annual salary. If a new leader reaches full productivity two months sooner, that time has a value too. Keep the estimates conservative and have the coachee and sponsor agree them.' },
       { h2: 'Questions to ask a coaching provider' },
       { ul: [
         'How do you agree goals with the coachee and the sponsor?',
