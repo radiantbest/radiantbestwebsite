@@ -9,6 +9,10 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteBase /
 
+  # One address for the whole site: radiantbest.com -> https://www.radiantbest.com in a single 301.
+  # The build writes this rule from SITE.url in src/config.js (see scripts/prerender.mjs).
+  #canonical-host#
+
   # Always HTTPS. Google Ads requires forms that collect personal details to be on a secure page.
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !https

@@ -20,7 +20,8 @@ export const businessLd = {
   address: { '@type': 'PostalAddress', addressLocality: SITE.city, addressRegion: 'Maharashtra', addressCountry: 'IN' },
   areaServed: [{ '@type': 'City', name: SITE.city }, { '@type': 'Place', name: 'Worldwide (online)' }],
   founder: { '@id': `${SITE.url}/about#rohini` },
-  sameAs: [SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.youtube].filter(Boolean),
+  // Social profiles: listed once their links are added in src/config.js (SOCIAL).
+  ...([SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.youtube].some(Boolean) && { sameAs: [SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.youtube].filter(Boolean) }),
   knowsAbout: ['Leadership coaching', 'Executive coaching', 'CXO coaching', 'Team coaching', 'Women in leadership', 'Entrepreneur coaching'],
 };
 

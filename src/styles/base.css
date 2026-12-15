@@ -76,6 +76,10 @@ body {
 
 img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
+/* The build adds each image's real width/height (data-auto-size) so the browser reserves its space
+   before it loads. Zero specificity: any stylesheet width still wins, otherwise the image keeps its
+   natural size exactly as before. */
+:where(img[data-auto-size]) { width: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }

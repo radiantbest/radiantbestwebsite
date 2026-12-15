@@ -5,8 +5,11 @@
 export const SITE = {
   name: 'Radiant Best',
   tagline: 'Leadership Coaching for High Potentials, Leaders & Entrepreneurs',
-  // Replace with your real domain once it is live (used for canonical URLs, sitemap and social cards).
+  // The live domain (canonical URLs, sitemap, robots.txt, social cards and the radiantbest.com -> www redirect).
   url: 'https://www.radiantbest.com',
+  // Google Search Console: only needed if you verify with the "HTML tag" method. Paste just the
+  // content value, e.g. 'AbC123...'. (Verifying the whole domain by DNS in Hostinger needs nothing here.)
+  googleSiteVerification: '',
   city: 'Mumbai',
   country: 'India',
   phoneDisplay: '+91 99690 44441',

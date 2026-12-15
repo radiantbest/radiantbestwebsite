@@ -1,10 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import VueIsland from './VueIsland.jsx';
-import InquiryForm from '../vue/InquiryForm.vue';
 import { POPUP } from '../config.js';
+
+// Loaded on demand (see PopupForm.jsx). loadPopupForm() is also called when the page goes idle,
+// so the form is already there by the time the pop-up opens.
+const loadPopupForm = () => import('./PopupForm.jsx');
+const PopupForm = lazy(loadPopupForm);
 
 const Ctx = createContext({ open: () => {}, close: () => {} });
 export const useInquiry = () => useContext(Ctx);
@@ -81,7 +84,12 @@ export function InquiryProvider({ children }) {
   const reduce = useReducedMotion();
 
   // Warm the cache for the pop-up's photo so it is ready before the card unfolds.
-  useEffect(() => { const img = new Image(); img.src = '/images/coach-stage.jpg'; }, []);
+  // Also fetch the form's code once the page is idle, well before the entry pop-up timer fires.
+  useEffect(() => {
+    const warm = () => { const img = new Image(); img.src = '/images/coach-stage.jpg'; loadPopupForm(); };
+    if ('requestIdleCallback' in window) { const id = requestIdleCallback(warm, { timeout: 4000 }); return () => cancelIdleCallback(id); }
+    const t = setTimeout(warm, 2500); return () => clearTimeout(t);
+  }, []);
 
   const open = useCallback((src = 'button') => {
     lastFocus.current = document.activeElement;
@@ -169,10 +177,9 @@ export function InquiryProvider({ children }) {
                 <motion.h2 id="popup-title" className="rb-heading" style={{ fontSize: 'clamp(26px,3vw,36px)' }} variants={reduce ? undefined : ITEM}>Let’s work <span className="accent-gold">together</span>.</motion.h2>
                 <motion.p className="muted" style={{ marginBottom: 20 }} variants={reduce ? undefined : ITEM}>Share a few details and we’ll reach out within one working day.</motion.p>
                 <motion.div variants={reduce ? undefined : ITEM}>
-                  <VueIsland
-                    component={InquiryForm}
-                    props={{ variant: 'inquiry', compact: true, source: `popup:${source}:${pathname}`, onSubmitted, onNavigate: (p) => { close(); navigate(p); } }}
-                  />
+                  <Suspense fallback={<div style={{ minHeight: 420 }} aria-busy="true" />}>
+                    <PopupForm variant="inquiry" compact source={`popup:${source}:${pathname}`} onSubmitted={onSubmitted} onNavigate={(p) => { close(); navigate(p); }} />
+                  </Suspense>
                 </motion.div>
               </div>
               <aside className="modal-aside" aria-hidden="true">
