@@ -61,7 +61,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- Introduction to coaching (sits above the dashboard) ---------- */}
+      {/* ---------- Dashboard ---------- */}
+      <section className="section dash-section" aria-labelledby="dash-title">
+        <div className="container">
+          <Reveal className="section-head center">
+            <p className="eyebrow gold">At a glance</p>
+            <h2 id="dash-title" className="h-lg">What to expect from coaching with us</h2>
+            <p>Our services, the experience behind them and the three stages of how <span className="bw">Radiant Best</span> coaches.</p>
+          </Reveal>
+          <Reveal><Dashboard /></Reveal>
+        </div>
+      </section>
+
+      {/* ---------- Introduction to coaching (sits below the dashboard) ---------- */}
       <section className="section intro-coaching" aria-labelledby="intro-title">
         <div className="container">
           <div className="intro-grid">
@@ -93,18 +105,6 @@ export default function Home() {
             ))}
           </div>
           <Reveal as="p" className="intro-closing">{COACHING_INTRO.closing}</Reveal>
-        </div>
-      </section>
-
-      {/* ---------- Dashboard ---------- */}
-      <section className="section dash-section" aria-labelledby="dash-title">
-        <div className="container">
-          <Reveal className="section-head center">
-            <p className="eyebrow gold">At a glance</p>
-            <h2 id="dash-title" className="h-lg">What to expect from coaching with us</h2>
-            <p>Our services, the experience behind them and the three stages of how <span className="bw">Radiant Best</span> coaches.</p>
-          </Reveal>
-          <Reveal><Dashboard /></Reveal>
         </div>
       </section>
 
