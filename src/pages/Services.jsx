@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import Seo, { breadcrumbLd } from '../components/Seo.jsx';
+import Seo, { breadcrumbLd, businessLd } from '../components/Seo.jsx';
 import Icon from '../components/Icon.jsx';
-import { Reveal, CtaPair, CtaBand } from '../components/ui.jsx';
-import { SERVICES, SERVICES_INTRO, MODES, AUDIENCES } from '../data/services.js';
+import { Link } from 'react-router-dom';
+import { Reveal, CtaPair, CtaBand, MoreLink } from '../components/ui.jsx';
+import { SERVICES, SERVICES_INTRO, MODES, AUDIENCES, servicePath } from '../data/services.js';
 import { SITE } from '../config.js';
 
 function ServiceTabs({ active }) {
@@ -47,14 +48,14 @@ export default function Services() {
     '@type': 'ItemList',
     itemListElement: SERVICES.map((s, i) => ({
       '@type': 'ListItem', position: i + 1,
-      item: { '@type': 'Service', name: s.name, description: `${s.tagline} For: ${s.who}`, provider: { '@type': 'Organization', name: 'Radiant Best' }, areaServed: ['Mumbai', 'Worldwide'], url: `${SITE.url}/services#${s.slug}` },
+      item: { '@type': 'Service', name: s.name, description: `${s.tagline} For: ${s.who}`, provider: { '@id': businessLd['@id'] }, areaServed: businessLd.areaServed, url: `${SITE.url}${servicePath(s.slug)}` },
     })),
   };
 
   return (
     <>
       <Seo
-        title="Leadership Coaching Services"
+        title="Leadership Coaching Services, Mumbai & Online"
         description="Leadership coaching services: corporate panel coach, team, women leadership, CXO, executive, emergent leader and entrepreneur coaching, in Mumbai or online."
         jsonLd={[ld, breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])]}
       />
@@ -93,23 +94,14 @@ export default function Services() {
               <Reveal>
                 <div className="svc-detail-top">
                   <span className="icon-tile"><Icon name={s.icon} /></span>
-                  <h2>{s.name}</h2>
+                  <h2><Link to={servicePath(s.slug)}>{s.name}</Link></h2>
                 </div>
                 <p className="svc-tagline">{s.tagline}</p>
                 <p className="svc-who"><span>Who it’s for:</span> {s.who}</p>
                 <ul className="dot-list svc-points">
                   {s.points.map(([b, t]) => <li key={b}><strong>{b}</strong> {t}</li>)}
                 </ul>
-                <p className="flow-label">A sample engagement flow</p>
-                <ol className="flow">
-                  {s.flow.map(([t, d], i) => (
-                    <li key={t} style={{ '--d': `${i * 70}ms` }}>
-                      <span className="flow-num">{i + 1}</span>
-                      <strong>{t}</strong>
-                      <span>{d}</span>
-                    </li>
-                  ))}
-                </ol>
+                <p className="svc-more"><MoreLink to={servicePath(s.slug)}>{s.name}: how it works, step by step</MoreLink></p>
                 <hr />
                 <p className="svc-see">Want to know how this would work in your situation?</p>
                 <CtaPair />

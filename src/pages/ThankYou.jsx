@@ -214,7 +214,7 @@ export default function ThankYou({ kind }) {
               <h3 className="h-md">“{story.highlight}”</h3>
               <span className="text-link">Read client stories <ArrowRight /></span>
             </Link>
-            <Link to={svc ? `/services#${svc.slug}` : '/about'} className="card ty-more-card">
+            <Link to={svc ? `/services/${svc.slug}` : '/about'} className="card ty-more-card">
               <span className="icon-tile"><UserRound /></span>
               <p className="ty-when">{svc ? 'The programme you chose' : 'Your coach'}</p>
               <h3 className="h-md">{svc ? svc.name : 'Meet Rohini Basangar, ICF PCC'}</h3>

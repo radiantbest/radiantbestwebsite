@@ -111,7 +111,7 @@ export default function Testimonials() {
   return (
     <>
       <Seo
-        title="Client Testimonials"
+        title="Leadership Coaching Client Testimonials"
         description="What leaders and entrepreneurs say about coaching with Rohini Basangar at Radiant Best: clarity, structure, stress management and life-changing growth."
         jsonLd={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Testimonials', path: '/testimonials' }])}
       />

@@ -6,8 +6,9 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import { StaticRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { POSTS } from './data/blog.js';
+import { SERVICES } from './data/services.js';
 
-export { POSTS };
+export { POSTS, SERVICES };
 
 export async function render(url) {
   const { prelude } = await prerenderToNodeStream(

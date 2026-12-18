@@ -12,7 +12,7 @@ export default function Inquiry() {
   return (
     <>
       <Seo
-        title="Inquiry: Contact Radiant Best"
+        title="Contact a Leadership Coach in Mumbai"
         description="Contact Radiant Best for leadership coaching in Mumbai or online. Call +91 99690 44441, email the.radiantbest@gmail.com or send an inquiry."
         jsonLd={[
           { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Inquiry', url: `${SITE.url}/inquiry` },

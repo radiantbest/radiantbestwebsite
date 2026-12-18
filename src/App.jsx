@@ -9,6 +9,7 @@ import Home from './pages/Home.jsx';
 // Each page is its own route (no single-scroll site) and its own code-split chunk.
 const About = lazy(() => import('./pages/About.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));
+const ServicePage = lazy(() => import('./pages/ServicePage.jsx'));
 const WhatSetsUsApart = lazy(() => import('./pages/WhatSetsUsApart.jsx'));
 const AiSmartCoaching = lazy(() => import('./pages/AiSmartCoaching.jsx'));
 const Testimonials = lazy(() => import('./pages/Testimonials.jsx'));
@@ -59,6 +60,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServicePage />} />
             <Route path="/what-sets-us-apart" element={<WhatSetsUsApart />} />
             <Route path="/ai-smart-coaching" element={<AiSmartCoaching />} />
             <Route path="/testimonials" element={<Testimonials />} />

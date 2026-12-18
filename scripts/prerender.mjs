@@ -10,7 +10,7 @@ import { SITE, ADSENSE } from '../src/config.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
-const { render, POSTS } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
+const { render, POSTS, SERVICES } = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
 
 const STATIC_ROUTES = [
   '/', '/about', '/services', '/what-sets-us-apart', '/ai-smart-coaching', '/testimonials',
@@ -20,7 +20,7 @@ const STATIC_ROUTES = [
 // Pages where a paid visitor fills in a form or has just converted: no AdSense here, so ad clicks
 // don't lead people away from the form you paid to bring them to.
 const NO_ADSENSE = ['/inquiry', '/free-discovery-session', '/lp/leadership-coaching', '/thank-you/inquiry', '/thank-you/discovery-session'];
-const routes = [...STATIC_ROUTES, ...POSTS.map((p) => `/blog/${p.slug}`)];
+const routes = [...STATIC_ROUTES, ...SERVICES.map((s) => `/services/${s.slug}`), ...POSTS.map((p) => `/blog/${p.slug}`)];
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 for (const marker of ['<!--page-head-->', '<!--app-html-->', '<!--adsense-->']) {
@@ -133,6 +133,28 @@ Allow: /
 Sitemap: ${SITE.url}/sitemap.xml
 `);
 
+// llms.txt: a plain-text map of the site for AI search tools (ChatGPT, Perplexity, Gemini and others
+// that read it): what the business is, and every indexable page with its title and description.
+const meta = (html, re) => ((html.match(re) || [])[1] || '').replace(/ \| Radiant Best$/, '').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'");
+const llmLine = (r) => `- [${meta(pages[r], /<title[^>]*>([^<]*)<\/title>/)}](${SITE.url}${r}): ${meta(pages[r], /name="description" content="([^"]*)"/)}`;
+const group = (test) => indexable.filter(test).map(llmLine).join('\n');
+writeFileSync(join(dist, 'llms.txt'), `# ${SITE.name}
+
+> Leadership coaching by ${SITE.leadCoach} (ICF Professional Certified Coach) for high-potential individuals, managers, senior leaders, CXOs and founders. In person in ${SITE.city}, ${SITE.country}, and by video call worldwide. Contact: ${SITE.phoneDisplay}, ${SITE.email}. Every engagement starts with a free discovery session: ${SITE.url}/free-discovery-session
+
+## Coaching services
+${group((r) => r === '/services' || r.startsWith('/services/'))}
+
+## About, approach and proof
+${group((r) => ['/', '/about', '/what-sets-us-apart', '/ai-smart-coaching', '/testimonials', '/faq'].includes(r))}
+
+## Articles (Coaching Nuggets)
+${group((r) => r.startsWith('/blog'))}
+
+## Contact
+${group((r) => ['/free-discovery-session', '/inquiry', '/socials'].includes(r))}
+`);
+
 // ads.txt: AdSense checks this file. It is filled in from ADSENSE.client in src/config.js.
 writeFileSync(join(dist, 'ads.txt'), pub
   ? `google.com, ${pub.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`
@@ -170,10 +192,14 @@ for (const [route, html] of Object.entries(pages)) {
   const noindex = /name="robots" content="noindex/.test(html);
   if (!noindex && canon !== SITE.url + route) problems.push(`${route}: canonical is "${canon}"`);
   if (imgsNoAlt) problems.push(`${route}: ${imgsNoAlt} image(s) without alt`);
+  // Headings should step down one level at a time (h2 -> h3, not h2 -> h4).
+  const levels = [...html.matchAll(/<h([1-6])\b/g)].map((m) => +m[1]);
+  const skip = levels.findIndex((l, i) => i > 0 && l - levels[i - 1] > 1);
+  if (skip > 0) problems.push(`${route}: heading jumps from h${levels[skip - 1]} to h${levels[skip]}`);
   if (seenTitle.has(title)) problems.push(`${route}: same title as ${seenTitle.get(title)}`);
   if (seenDesc.has(desc)) problems.push(`${route}: same description as ${seenDesc.get(desc)}`);
   seenTitle.set(title, route);
   seenDesc.set(desc, route);
 }
-console.log(`\nPrerendered ${routes.length} pages + 404.html, sitemap.xml (${indexable.length} URLs), robots.txt, ads.txt (${pub ? 'set' : 'placeholder'}). Sized ${imgsSized} images.`);
+console.log(`\nPrerendered ${routes.length} pages + 404.html, sitemap.xml (${indexable.length} URLs), robots.txt, llms.txt, ads.txt (${pub ? 'set' : 'placeholder'}). Sized ${imgsSized} images.`);
 console.log(problems.length ? `SEO check, ${problems.length} note(s):\n  - ${problems.join('\n  - ')}` : 'SEO check: all pages pass.');

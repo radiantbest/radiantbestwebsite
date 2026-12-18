@@ -178,3 +178,65 @@ export const MODES = [
   { title: 'In person, within Mumbai', text: 'Face-to-face sessions at your office or at a quiet, confidential venue in Mumbai and the MMR.', icon: 'MapPin', chip: 'Physical' },
   { title: 'Video conferencing, globally', text: 'Secure sessions on Zoom, Google Meet or Microsoft Teams, at a time that suits your time zone.', icon: 'Video', chip: 'Global' },
 ];
+
+// One page per service at /services/<slug> (src/pages/ServicePage.jsx). The /services page is the hub
+// that links to each of them. `faqs` are question ids from src/data/faq.js and `posts` are blog slugs
+// from src/data/blog.js: they decide which answers and articles each service page links to (and which
+// service each article points back to).
+export const SERVICE_PAGES = {
+  'corporate-empanelled-coach': {
+    title: 'Corporate Panel Leadership Coach in Mumbai',
+    description: 'An ICF-aligned empanelled coach for HR and L&D teams in Mumbai and online: three-way agreements, confidential coaching and clear progress reporting.',
+    faqs: ['why-should-we-hire-an-icf-credentialed-coach', 'is-leadership-coaching-confidential-what-does-hr-get-to-see', 'how-do-you-measure-the-effectiveness-and-roi-of-coaching'],
+    posts: ['measuring-roi-of-executive-coaching', 'coaching-vs-mentoring-vs-training'],
+  },
+  'team-coaching': {
+    title: 'Team Coaching in Mumbai & Online',
+    description: 'Team coaching in Mumbai and online for leadership and project teams: shared purpose, trust, clearer decisions and new ways of working that last.',
+    faqs: ['what-is-team-coaching', 'what-is-a-coaching-culture-and-how-do-you-build-one', 'what-is-the-coaching-leadership-style'],
+    posts: ['coaching-vs-mentoring-vs-training', 'first-time-manager-90-day-plan'],
+  },
+  'women-leadership-excellence': {
+    title: 'Women Leadership Coaching, Mumbai & Online',
+    description: 'Women leadership coaching in Mumbai and online: voice, presence, influence and sponsorship, with 1:1 coaching, peer circles and your manager involved.',
+    faqs: ['what-is-women-leadership-coaching-and-why-does-it-matter', 'what-is-executive-presence-and-can-it-be-coached', 'is-online-leadership-coaching-as-effective-as-in-person-coaching'],
+    posts: ['women-in-leadership-visibility-without-burnout', 'five-second-pause-respond-dont-react'],
+  },
+  'cxo-leadership-coaching': {
+    title: 'CXO and CEO Coaching in Mumbai & Online',
+    description: 'CXO and CEO coaching in Mumbai and online: a confidential thinking partner for strategy, culture, board dynamics, succession and your own leadership.',
+    faqs: ['why-do-ceos-and-founders-work-with-an-executive-coach', 'is-leadership-coaching-confidential-what-does-hr-get-to-see', 'how-much-does-executive-coaching-cost-in-india'],
+    posts: ['self-awareness-gap-why-leaders-derail', 'measuring-roi-of-executive-coaching'],
+  },
+  'executive-leadership-coaching': {
+    title: 'Executive Coaching in Mumbai & Online',
+    description: 'Executive coaching in Mumbai and online for senior managers and function heads: 360 feedback, stakeholder-agreed goals, sharper influence, measured results.',
+    faqs: ['what-is-the-difference-between-coaching-and-executive-coaching', 'what-is-360-degree-feedback-and-how-is-it-used-in-coaching', 'is-an-executive-coach-worth-it'],
+    posts: ['self-awareness-gap-why-leaders-derail', 'five-second-pause-respond-dont-react'],
+  },
+  'emergent-leadership-coaching': {
+    title: 'First-Time Manager Coaching in Mumbai',
+    description: 'Coaching for first-time managers and high-potentials in Mumbai and online: delegation, feedback, tough conversations and a 90-day plan for the new role.',
+    faqs: ['what-support-do-first-time-managers-need', 'what-is-the-30-60-90-rule-in-leadership', 'what-is-the-70-20-10-rule-for-leadership-development'],
+    posts: ['first-time-manager-90-day-plan', 'five-second-pause-respond-dont-react'],
+  },
+  'holistic-entrepreneur-coaching': {
+    title: 'Founder and Entrepreneur Coaching in Mumbai',
+    description: 'Coaching for founders and business owners in Mumbai and online: from doer to builder, decisions under uncertainty, hiring and delegation as you grow.',
+    faqs: ['do-entrepreneurs-need-a-business-coach-or-a-leadership-coach', 'how-can-coaching-help-a-founder-grow-from-doer-to-leader', 'how-long-does-leadership-coaching-take'],
+    posts: ['self-awareness-gap-why-leaders-derail', 'coaching-vs-mentoring-vs-training'],
+  },
+};
+
+export const getService = (slug) => SERVICES.find((s) => s.slug === slug);
+export const servicePath = (slug) => `/services/${slug}`;
+
+// The one service each blog article points readers to ("Coaching for this" box on the article).
+export const POST_SERVICE = {
+  'five-second-pause-respond-dont-react': 'executive-leadership-coaching',
+  'self-awareness-gap-why-leaders-derail': 'executive-leadership-coaching',
+  'first-time-manager-90-day-plan': 'emergent-leadership-coaching',
+  'women-in-leadership-visibility-without-burnout': 'women-leadership-excellence',
+  'coaching-vs-mentoring-vs-training': 'corporate-empanelled-coach',
+  'measuring-roi-of-executive-coaching': 'corporate-empanelled-coach',
+};

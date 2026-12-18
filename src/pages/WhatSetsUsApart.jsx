@@ -7,7 +7,7 @@ export default function WhatSetsUsApart() {
   return (
     <>
       <Seo
-        title="What Sets Us Apart"
+        title="Why Choose Our Leadership Coaching"
         description="What sets Radiant Best apart: coaching built around you, tied to business outcomes, ICF-credentialed coaches, confidentiality and human-led AI support."
         jsonLd={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'What Sets Us Apart', path: '/what-sets-us-apart' }])}
       />

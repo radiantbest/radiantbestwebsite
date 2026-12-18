@@ -1,12 +1,13 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Clock, ArrowLeft, Lightbulb, Share2 } from 'lucide-react';
+import { Clock, ArrowLeft, ArrowRight, Lightbulb, Share2 } from 'lucide-react';
 import Seo, { breadcrumbLd } from '../components/Seo.jsx';
 import AdSlot from '../components/AdSlot.jsx';
 import { CtaPair, CtaBand } from '../components/ui.jsx';
 import { BrandIcon } from '../components/BrandIcons.jsx';
 import BlogInfographic from '../components/BlogInfographics.jsx';
 import { POSTS, getPost } from '../data/blog.js';
+import { POST_SERVICE, getService, servicePath } from '../data/services.js';
 import { COACH } from '../data/content.js';
 import { SITE } from '../config.js';
 import NotFound from './NotFound.jsx';
@@ -49,7 +50,12 @@ export default function BlogPost() {
 
   const url = `${SITE.url}/blog/${post.slug}`;
   const toc = post.body.filter((b) => b.h2).map((b) => b.h2);
-  const related = POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+  // Same-category articles first, then the newest of the rest.
+  const related = POSTS.filter((p) => p.slug !== post.slug)
+    .sort((a, b) => (b.category === post.category) - (a.category === post.category) || b.date.localeCompare(a.date))
+    .slice(0, 3);
+  // The coaching service this article points to (POST_SERVICE in src/data/services.js).
+  const service = getService(POST_SERVICE[post.slug]);
   const half = Math.floor(post.body.length / 2);
   const firstH2 = post.body.findIndex((b) => b.h2); // the "at a glance" infographic sits after the intro
   // Social networks can't preview SVG covers, so link previews use the site's raster share image.
@@ -152,6 +158,14 @@ export default function BlogPost() {
                 <a href={share('whatsapp')} target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><BrandIcon name="whatsapp" /></a>
                 <a href={share('linkedin')} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><BrandIcon name="linkedin" /></a>
               </div>
+
+              {service && (
+                <aside className="post-service card" aria-label="Related coaching service">
+                  <span className="eyebrow">Coaching for this</span>
+                  <p><strong>{service.name}:</strong> {service.short}</p>
+                  <Link to={servicePath(service.slug)} className="text-link">See how this coaching works <ArrowRight /></Link>
+                </aside>
+              )}
 
               <div className="post-author card">
                 <img src={COACH.portrait} alt={COACH.name} loading="lazy" />

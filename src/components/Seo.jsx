@@ -1,7 +1,8 @@
 import { useLocation } from 'react-router-dom';
 import { SITE, SOCIAL } from '../config.js';
+import { SERVICES } from '../data/services.js';
 
-const DEFAULT_TITLE = 'Radiant Best | Leadership Coaching in Mumbai & Online';
+const DEFAULT_TITLE = 'Leadership Coaching in Mumbai & Online | Radiant Best';
 const DEFAULT_IMAGE = '/images/og-cover.jpg';
 
 /* Business details shared by every page's structured data. */
@@ -22,6 +23,16 @@ export const businessLd = {
   founder: { '@id': `${SITE.url}/about#rohini` },
   // Social profiles: listed once their links are added in src/config.js (SOCIAL).
   ...([SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.youtube].some(Boolean) && { sameAs: [SOCIAL.instagram, SOCIAL.linkedin, SOCIAL.youtube].filter(Boolean) }),
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.phoneE164, email: SITE.email, availableLanguage: ['English'] },
+  // Each service has its own page (/services/<slug>), described there as a Service with the same @id.
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Leadership coaching services',
+    itemListElement: SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', '@id': `${SITE.url}/services/${s.slug}#service`, name: s.name, url: `${SITE.url}/services/${s.slug}` },
+    })),
+  },
   knowsAbout: ['Leadership coaching', 'Executive coaching', 'CXO coaching', 'Team coaching', 'Women in leadership', 'Entrepreneur coaching'],
 };
 

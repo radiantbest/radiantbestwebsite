@@ -19,13 +19,13 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <h4>Services</h4>
+          <h2 className="footer-h">Services</h2>
           <ul>
-            {SERVICES.map((s) => <li key={s.slug}><Link to={`/services#${s.slug}`}>{s.name}</Link></li>)}
+            {SERVICES.map((s) => <li key={s.slug}><Link to={`/services/${s.slug}`}>{s.name}</Link></li>)}
           </ul>
         </div>
         <div>
-          <h4>Explore</h4>
+          <h2 className="footer-h">Explore</h2>
           <ul>
             <li><Link to="/about">About the Coach</Link></li>
             <li><Link to="/what-sets-us-apart">What Sets Us Apart</Link></li>
@@ -38,7 +38,7 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4>Get in touch</h4>
+          <h2 className="footer-h">Get in touch</h2>
           <div className="footer-contact">
             <a href={`tel:${SITE.phoneE164}`}><Phone aria-hidden="true" />{SITE.phoneDisplay}</a>
             <a href={`mailto:${SITE.email}`}><Mail aria-hidden="true" />{SITE.email}</a>

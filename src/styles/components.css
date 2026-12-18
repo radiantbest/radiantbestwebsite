@@ -237,7 +237,7 @@ em.serif-it { font-family: var(--font-serif); font-style: italic; font-weight: 4
 /* ---------- Footer ---------- */
 .site-footer { background: #070b15; border-top: 1px solid var(--line); padding-top: 72px; font-size: 15px; color: var(--text-2); }
 .footer-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; }
-.footer-grid h4 { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.footer-grid h4, .footer-grid .footer-h { font-family: var(--font-sans); font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .footer-grid a:hover { color: var(--mint); }
 .footer-brand img { height: 92px; width: auto; margin-bottom: 18px; }

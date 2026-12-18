@@ -47,7 +47,7 @@ function IgHead({ kicker, title }) {
   return (
     <header className="ig-head">
       <p className="ig-kicker">{kicker}</p>
-      <h3 className="ig-title">{title}</h3>
+      <p className="ig-title">{title}</p>
     </header>
   );
 }

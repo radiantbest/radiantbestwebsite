@@ -122,7 +122,7 @@ export default function Home() {
           <div className="svc-grid">
             {SERVICES.map((s, i) => (
               <Reveal key={s.slug} delay={(i % 3) * 80}>
-                <Link to={`/services#${s.slug}`} className="svc-card card hover">
+                <Link to={`/services/${s.slug}`} className="svc-card card hover">
                   <span className="icon-tile"><Icon name={s.icon} /></span>
                   <h3>{s.name}</h3>
                   <p>{s.short}</p>
